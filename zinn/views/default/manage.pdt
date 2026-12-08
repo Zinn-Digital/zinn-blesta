@@ -1,0 +1,36 @@
+<?php /** @var View $this **/ ?>
+<?php
+$this->Widget->clear();
+$this->Widget->setLinkButtons([
+    [
+        'name' => $this->_('Zinn.add_module_row', true),
+        'attributes' => ['href' => $this->base_uri . 'settings/company/modules/addrow/' . $module->id],
+    ],
+]);
+$this->Widget->create($this->_('Zinn.manage.rows_title', true));
+if (!empty($module->rows)) {
+?>
+    <table class="table table-curved table-striped">
+        <thead>
+            <tr>
+                <th><?php $this->_('Zinn.manage.server_name'); ?></th>
+                <th><?php $this->_('Zinn.manage.api_url'); ?></th>
+                <th><?php $this->_('Zinn.manage.options'); ?></th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($module->rows as $row) { ?>
+            <tr>
+                <td><?php echo $this->Html->safe($row->meta->server_name); ?></td>
+                <td><?php echo $this->Html->safe($row->meta->api_url); ?></td>
+                <td>
+                    <a href="<?php echo $this->Html->safe($this->base_uri . 'settings/company/modules/editrow/' . $module->id . '/' . $row->id . '/'); ?>"><?php $this->_('Zinn.manage.edit'); ?></a>
+                </td>
+            </tr>
+        <?php } ?>
+        </tbody>
+    </table>
+<?php } else { ?>
+    <div class="empty_section"><p><?php $this->_('Zinn.manage.no_results'); ?></p></div>
+<?php } ?>
+<?php $this->Widget->end(); ?>

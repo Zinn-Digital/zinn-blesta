@@ -1,0 +1,28 @@
+<?php /** @var View $this **/ ?>
+<?php
+$this->Widget->clear();
+$this->Widget->setLinkButtons([
+    [
+        'name' => $this->_('Zinn.back_to_manage', true),
+        'attributes' => ['href' => $this->base_uri . 'settings/company/modules/manage/' . $module->id],
+    ],
+]);
+$this->Form->create(null, ['class' => 'disable-on-submit']);
+$this->Widget->create($this->_('Zinn.add_row.box_title', true));
+foreach (['server_name' => false, 'api_url' => false, 'api_key' => true] as $name => $secret) {
+?>
+    <div class="mb-3">
+        <label for="<?php echo $name; ?>" class="form-label"><?php $this->_('Zinn.row_meta.' . $name); ?></label>
+        <?php
+        if ($secret) {
+            $this->Form->fieldPassword($name, ['id' => $name, 'class' => 'form-control']);
+        } else {
+            $this->Form->fieldText($name, $vars->{$name} ?? null, ['id' => $name, 'class' => 'form-control']);
+        }
+        ?>
+    </div>
+<?php } ?>
+    <button class="btn btn-primary float-end" type="submit"><?php $this->_('Zinn.add_row.submit'); ?></button>
+<?php
+$this->Widget->end();
+$this->Form->end();

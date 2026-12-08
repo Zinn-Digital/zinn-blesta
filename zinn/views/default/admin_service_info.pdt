@@ -1,0 +1,11 @@
+<?php /** @var View $this **/ ?>
+<table class="table table-curved table-striped">
+    <tr>
+        <td><?php $this->_('Zinn.service_info.domain'); ?></td>
+        <td><?php echo $this->Html->safe($service_fields->zinn_domain ?? ''); ?></td>
+    </tr>
+    <tr>
+        <td><?php $this->_('Zinn.service_info.site'); ?></td>
+        <td><?php echo $this->Html->safe($service_fields->zinn_site_id ?? ''); ?></td>
+    </tr>
+</table>

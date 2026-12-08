@@ -1,0 +1,54 @@
+<?php
+/**
+ * Zinn Digital hosting module for Blesta: English (en_us) language file.
+ *
+ * @package Zinn\Blesta
+ * @license GPL-2.0-or-later
+ */
+
+// Basics
+$lang['Zinn.name'] = 'Zinn Digital Hosting';
+$lang['Zinn.description'] = 'Sell Zinn Digital hosting: orders create a site on the plan you choose, and suspend, unsuspend and cancel follow the invoice.';
+$lang['Zinn.module_row'] = 'Zinn connection';
+$lang['Zinn.module_row_plural'] = 'Zinn connections';
+$lang['Zinn.module_group'] = 'Zinn group';
+$lang['Zinn.tab_panel'] = 'Open panel';
+
+// Module management
+$lang['Zinn.add_module_row'] = 'Add connection';
+$lang['Zinn.manage.rows_title'] = 'Connections';
+$lang['Zinn.manage.server_name'] = 'Name';
+$lang['Zinn.manage.api_url'] = 'API address';
+$lang['Zinn.manage.options'] = 'Options';
+$lang['Zinn.manage.edit'] = 'Edit';
+$lang['Zinn.manage.delete'] = 'Delete';
+$lang['Zinn.manage.no_results'] = 'There are no connections yet.';
+$lang['Zinn.back_to_manage'] = 'Back';
+$lang['Zinn.add_row.box_title'] = 'Add a Zinn connection';
+$lang['Zinn.row_meta.server_name'] = 'Name';
+$lang['Zinn.row_meta.api_url'] = 'API address (https://...)';
+$lang['Zinn.row_meta.api_key'] = 'API key';
+$lang['Zinn.add_row.submit'] = 'Save and test connection';
+
+// Package fields
+$lang['Zinn.package_fields.plan_code'] = 'Plan code (required)';
+$lang['Zinn.package_fields.billing_interval'] = 'Billing interval (default monthly)';
+$lang['Zinn.package_fields.product_line'] = 'Product line (default mainstream)';
+$lang['Zinn.package_fields.stack_type'] = 'Stack (default wordpress)';
+$lang['Zinn.package_fields.application'] = 'Application (optional)';
+$lang['Zinn.package_fields.php_version'] = 'PHP version (optional)';
+
+// Service fields and views
+$lang['Zinn.service_fields.domain'] = 'Domain';
+$lang['Zinn.service_info.domain'] = 'Domain';
+$lang['Zinn.service_info.site'] = 'Site';
+$lang['Zinn.tab_panel.open'] = 'Open my control panel';
+$lang['Zinn.tab_panel.intro'] = 'Sign in to your hosting control panel with a one-time link.';
+
+// Errors
+$lang['Zinn.!error.module_row.missing'] = 'No Zinn connection is set up. Add one under Settings > Modules.';
+$lang['Zinn.!error.server_name.empty'] = 'Please give the connection a name.';
+$lang['Zinn.!error.api_url.format'] = 'The API address must start with https://.';
+$lang['Zinn.!error.api_key.empty'] = 'Please enter an API key.';
+$lang['Zinn.!error.meta[plan_code].empty'] = 'A plan code is required: without it the hosting would carry no plan.';
+$lang['Zinn.!error.zinn_domain.format'] = 'Please enter a valid domain name.';

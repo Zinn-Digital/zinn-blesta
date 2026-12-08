@@ -1,0 +1,599 @@
+<?php
+/**
+ * Zinn Digital hosting module for Blesta.
+ *
+ * Sells Zinn Digital® hosting from a Blesta shop: an order creates the client's organisation
+ * and a site on the plan the package names, suspend and unsuspend follow the invoice, a
+ * cancellation deletes the site (confirmed by its domain), and the client area opens the
+ * panel with a one-time sign-in link.
+ *
+ * ⛔⛔ THIS MODULE HAS NO PRIVILEGED PATH. Every call is a documented endpoint any reseller
+ * can make with their own API key (`api-permissions.json` lists them and what each needs).
+ * The key is stored encrypted on the module row.
+ *
+ * ⛔ A package with no plan code is refused, never defaulted: a default would provision
+ * hosting on a plan the reseller did not choose and may not have priced (D17700).
+ *
+ * Installation: copy this directory to `components/modules/zinn/` in Blesta, then
+ * Settings > Modules > Available > Zinn Digital > Install, and add a module row.
+ *
+ * @package Zinn\Blesta
+ * @license GPL-2.0-or-later
+ * @author  Neil Lock — CEO, Zinn Digital® Ltd
+ * @link    https://zinndigital.com
+ */
+
+declare(strict_types=1);
+
+class Zinn extends Module
+{
+    public function __construct()
+    {
+        Loader::loadComponents($this, ['Input']);
+        Language::loadLang('zinn', null, dirname(__FILE__) . DS . 'language' . DS);
+        $this->loadConfig(dirname(__FILE__) . DS . 'config.json');
+    }
+
+    // ---- module rows (the platform connection) ------------------------------------------
+
+    public function manageModule($module, array &$vars)
+    {
+        $this->view = new View('manage', 'default');
+        $this->view->base_uri = $this->base_uri;
+        $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        Loader::loadHelpers($this, ['Form', 'Html', 'Widget']);
+        $this->view->set('module', $module);
+        return $this->view->fetch();
+    }
+
+    public function manageAddRow(array &$vars)
+    {
+        $this->view = new View('add_row', 'default');
+        $this->view->base_uri = $this->base_uri;
+        $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        Loader::loadHelpers($this, ['Form', 'Html', 'Widget']);
+        $this->view->set('vars', (object) $vars);
+        return $this->view->fetch();
+    }
+
+    /**
+     * Validate a new connection by calling the platform, then return the meta to store.
+     *
+     * @param array<string,mixed> $vars Posted form values.
+     * @return array<int,array<string,mixed>>|null
+     */
+    public function addModuleRow(array &$vars)
+    {
+        $this->Input->setRules($this->rowRules($vars));
+        if (!$this->Input->validates($vars)) {
+            return null;
+        }
+        $problem = $this->connectionCheck((string) $vars['api_url'], (string) $vars['api_key']);
+        if ($problem !== '') {
+            $this->Input->setErrors(['api_key' => ['connection' => $problem]]);
+            return null;
+        }
+        $meta = [];
+        foreach (['server_name', 'api_url', 'api_key'] as $key) {
+            $meta[] = [
+                'key' => $key,
+                'value' => trim((string) $vars[$key]),
+                'encrypted' => $key === 'api_key' ? 1 : 0,
+            ];
+        }
+        return $meta;
+    }
+
+    public function editModuleRow($module_row, array &$vars)
+    {
+        if (trim((string) ($vars['api_key'] ?? '')) === '') {
+            $vars['api_key'] = (string) ($module_row->meta->api_key ?? '');
+        }
+        return $this->addModuleRow($vars);
+    }
+
+    /**
+     * @param array<string,mixed> $vars Posted form values.
+     * @return array<string,array<string,mixed>>
+     */
+    private function rowRules(array $vars): array
+    {
+        return [
+            'server_name' => [
+                'empty' => [
+                    'rule' => 'isEmpty',
+                    'negate' => true,
+                    'message' => Language::_('Zinn.!error.server_name.empty', true),
+                ],
+            ],
+            'api_url' => [
+                'format' => [
+                    'rule' => [$this, 'validateApiUrl'],
+                    'message' => Language::_('Zinn.!error.api_url.format', true),
+                ],
+            ],
+            'api_key' => [
+                'empty' => [
+                    'rule' => 'isEmpty',
+                    'negate' => true,
+                    'message' => Language::_('Zinn.!error.api_key.empty', true),
+                ],
+            ],
+        ];
+    }
+
+    public function validateApiUrl($url): bool
+    {
+        return (bool) preg_match('#^https://[a-z0-9.-]+(:[0-9]+)?(/.*)?$#i', trim((string) $url));
+    }
+
+    // ---- packages -----------------------------------------------------------------------
+
+    public function getPackageFields($vars = null)
+    {
+        Loader::loadHelpers($this, ['Html']);
+        $fields = new ModuleFields();
+        $meta = isset($vars->meta) ? (array) $vars->meta : [];
+        $defs = [
+            'plan_code' => '',
+            'billing_interval' => '',
+            'product_line' => '',
+            'stack_type' => '',
+            'application' => '',
+            'php_version' => '',
+        ];
+        foreach ($defs as $key => $default) {
+            $label = $fields->label(Language::_('Zinn.package_fields.' . $key, true), 'zinn_' . $key);
+            $label->attach($fields->fieldText('meta[' . $key . ']', $meta[$key] ?? $default, ['id' => 'zinn_' . $key]));
+            $fields->setField($label);
+        }
+        return $fields;
+    }
+
+    public function addPackage(?array $vars = null)
+    {
+        $this->Input->setRules([
+            'meta[plan_code]' => [
+                'empty' => [
+                    'rule' => 'isEmpty',
+                    'negate' => true,
+                    'message' => Language::_('Zinn.!error.meta[plan_code].empty', true),
+                ],
+            ],
+        ]);
+        $meta = [];
+        if ($this->Input->validates($vars)) {
+            foreach ((array) ($vars['meta'] ?? []) as $key => $value) {
+                $meta[] = ['key' => $key, 'value' => trim((string) $value), 'encrypted' => 0];
+            }
+        }
+        return $meta;
+    }
+
+    public function editPackage($package, ?array $vars = null)
+    {
+        return $this->addPackage($vars);
+    }
+
+    // ---- services -----------------------------------------------------------------------
+
+    public function getAdminAddFields($package, $vars = null)
+    {
+        $fields = new ModuleFields();
+        $label = $fields->label(Language::_('Zinn.service_fields.domain', true), 'zinn_domain');
+        $label->attach($fields->fieldText('zinn_domain', $vars->zinn_domain ?? '', ['id' => 'zinn_domain']));
+        $fields->setField($label);
+        return $fields;
+    }
+
+    public function getClientAddFields($package, $vars = null)
+    {
+        return $this->getAdminAddFields($package, $vars);
+    }
+
+    public function validateService($package, ?array $vars = null)
+    {
+        $this->Input->setRules([
+            'zinn_domain' => [
+                'format' => [
+                    'rule' => [$this, 'validateDomain'],
+                    'message' => Language::_('Zinn.!error.zinn_domain.format', true),
+                ],
+            ],
+        ]);
+        return $this->Input->validates($vars);
+    }
+
+    public function validateDomain($domain): bool
+    {
+        return (bool) preg_match(
+            '/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/',
+            self::formatDomain((string) $domain)
+        );
+    }
+
+    public static function formatDomain(string $domain): string
+    {
+        $domain = strtolower(trim($domain));
+        $domain = preg_replace('#^https?://#', '', $domain) ?? $domain;
+        $domain = explode('/', $domain)[0];
+        return preg_replace('/^www\./', '', $domain) ?? $domain;
+    }
+
+    public static function isSiteId(string $value): bool
+    {
+        return (bool) preg_match(
+            '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i',
+            $value
+        );
+    }
+
+    /**
+     * Provision hosting for an order. Returns the service fields to store, or null with the
+     * reason in the Input errors (Blesta then leaves the service pending).
+     *
+     * @param object              $package Blesta package (meta carries the plan).
+     * @param array<string,mixed> $vars    Order values.
+     * @return array<int,array<string,mixed>>|null
+     */
+    public function addService($package, ?array $vars = null, $parent_package = null, $parent_service = null, $status = 'pending')
+    {
+        $vars = (array) $vars;
+        $vars['zinn_domain'] = self::formatDomain((string) ($vars['zinn_domain'] ?? ''));
+        if (!$this->validateService($package, $vars)) {
+            return null;
+        }
+        if (($vars['use_module'] ?? 'true') !== 'true') {
+            return $this->serviceFields($vars['zinn_domain'], '', '');
+        }
+        try {
+            $client = $this->apiClient();
+            $clientId = (int) ($vars['client_id'] ?? 0);
+            $orgId = $this->clientOrg($client, $clientId);
+            $subscription = $this->clientPlan($client, $package, $orgId);
+            $site = $client->post(
+                '/v1/sites',
+                $this->sitePayload($package, $orgId, $vars['zinn_domain'], $subscription),
+                'blesta-site-' . $clientId . '-' . $vars['zinn_domain']
+            );
+            if (empty($site['id'])) {
+                throw new RuntimeException('The hosting platform did not return a site.');
+            }
+            return $this->serviceFields($vars['zinn_domain'], (string) $site['id'], $orgId);
+        } catch (Throwable $e) {
+            $this->Input->setErrors(['zinn' => ['provision' => $e->getMessage()]]);
+            return null;
+        }
+    }
+
+    /**
+     * @return array<int,array<string,mixed>>
+     */
+    private function serviceFields(string $domain, string $siteId, string $orgId): array
+    {
+        return [
+            ['key' => 'zinn_domain', 'value' => $domain, 'encrypted' => 0],
+            ['key' => 'zinn_site_id', 'value' => $siteId, 'encrypted' => 0],
+            ['key' => 'zinn_org_id', 'value' => $orgId, 'encrypted' => 0],
+        ];
+    }
+
+    /**
+     * @param object $package Blesta package.
+     * @return array<string,mixed>
+     */
+    public function sitePayload($package, string $orgId, string $domain, string $subscriptionId): array
+    {
+        $meta = $this->packageMeta($package);
+        $payload = [
+            'org_id' => $orgId,
+            'product_line' => ($meta['product_line'] ?? '') !== '' ? $meta['product_line'] : 'mainstream',
+            'primary_domain' => $domain,
+            'name' => $domain,
+            'stack_type' => ($meta['stack_type'] ?? '') !== '' ? $meta['stack_type'] : 'wordpress',
+            // ⛔⛔ Without the subscription the site lands on no plan: no wholesale line, no
+            // allowances, nothing an upgrade could move, and nothing reports it (D17700).
+            'subscription_id' => $subscriptionId,
+        ];
+        foreach (['application', 'php_version'] as $optional) {
+            if (($meta[$optional] ?? '') !== '') {
+                $payload[$optional] = $meta[$optional];
+            }
+        }
+        return $payload;
+    }
+
+    /**
+     * @param object $package Blesta package.
+     * @return array<string,string>
+     */
+    private function packageMeta($package): array
+    {
+        $out = [];
+        foreach ((array) ($package->meta ?? []) as $key => $value) {
+            $out[(string) $key] = trim((string) $value);
+        }
+        return $out;
+    }
+
+    /**
+     * @param object $package Blesta package.
+     */
+    private function clientPlan(ZinnBlestaClient $client, $package, string $orgId): string
+    {
+        $meta = $this->packageMeta($package);
+        $planCode = $meta['plan_code'] ?? '';
+        if ($planCode === '') {
+            throw new RuntimeException(
+                'This package has no Zinn plan code, so the order was not provisioned. Set '
+                . '"Plan code" on the package to one of the plans from GET /v1/reseller/prices. '
+                . 'Provisioning without it would create hosting that carries no plan: you would '
+                . 'not be invoiced for it and the client would get no allowances.'
+            );
+        }
+        $interval = ($meta['billing_interval'] ?? '') !== '' ? $meta['billing_interval'] : 'monthly';
+        $plan = $client->post(
+            '/v1/reseller/clients/' . rawurlencode($orgId) . '/plan',
+            ['plan_code' => $planCode, 'interval' => $interval],
+            'blesta-plan-' . $orgId . '-' . $planCode
+        );
+        $subscriptionId = trim((string) ($plan['subscription_id'] ?? ''));
+        if ($subscriptionId === '') {
+            throw new RuntimeException(
+                'The hosting platform did not return a subscription for plan "' . $planCode
+                . '", so nothing was provisioned.'
+            );
+        }
+        return $subscriptionId;
+    }
+
+    private function clientOrg(ZinnBlestaClient $client, int $clientId): string
+    {
+        $existing = $this->clientOrgFromServices($clientId);
+        if ($existing !== '') {
+            return $existing;
+        }
+        $name = $this->clientDisplayName($clientId);
+        $org = $client->post('/v1/orgs', ['type' => 'customer', 'name' => $name], 'blesta-org-' . $clientId);
+        if (empty($org['id'])) {
+            throw new RuntimeException('The hosting platform did not return a client account.');
+        }
+        return (string) $org['id'];
+    }
+
+    /**
+     * The organisation an earlier service of this client already created, so a second order
+     * never makes a second organisation.
+     */
+    protected function clientOrgFromServices(int $clientId): string
+    {
+        Loader::loadModels($this, ['Services']);
+        foreach ((array) $this->Services->getList($clientId, 'all') as $service) {
+            $full = $this->Services->get($service->id);
+            foreach ((array) ($full->fields ?? []) as $field) {
+                if ($field->key === 'zinn_org_id' && trim((string) $field->value) !== '') {
+                    return trim((string) $field->value);
+                }
+            }
+        }
+        return '';
+    }
+
+    protected function clientDisplayName(int $clientId): string
+    {
+        Loader::loadModels($this, ['Clients']);
+        $client = $this->Clients->get($clientId, false);
+        $name = trim((string) ($client->company ?? ''));
+        if ($name === '') {
+            $name = trim(($client->first_name ?? '') . ' ' . ($client->last_name ?? ''));
+        }
+        return $name !== '' ? $name : (string) ($client->email ?? 'Client');
+    }
+
+    public function suspendService($package, $service, $parent_package = null, $parent_service = null)
+    {
+        try {
+            $site = $this->requireSiteId($service);
+            $this->apiClient()->post(
+                '/v1/reseller/services/' . rawurlencode($site) . '/suspend',
+                ['reason' => 'Blesta service #' . ($service->id ?? '')]
+            );
+        } catch (Throwable $e) {
+            $this->Input->setErrors(['zinn' => ['suspend' => $e->getMessage()]]);
+        }
+        return null;
+    }
+
+    public function unsuspendService($package, $service, $parent_package = null, $parent_service = null)
+    {
+        try {
+            $site = $this->requireSiteId($service);
+            $this->apiClient()->post('/v1/reseller/services/' . rawurlencode($site) . '/unsuspend', []);
+        } catch (Throwable $e) {
+            $this->Input->setErrors(['zinn' => ['unsuspend' => $e->getMessage()]]);
+        }
+        return null;
+    }
+
+    /**
+     * Cancel = delete the site, confirmed by its domain as read back from the platform.
+     */
+    public function cancelService($package, $service, $parent_package = null, $parent_service = null)
+    {
+        try {
+            $site = $this->requireSiteId($service);
+            $client = $this->apiClient();
+            try {
+                $row = $client->get('/v1/reseller/services/' . rawurlencode($site), []);
+            } catch (Throwable $e) {
+                if ((int) $e->getCode() === 404) {
+                    return null; // already gone
+                }
+                throw $e;
+            }
+            $domain = trim((string) ($row['primary_domain'] ?? ''));
+            if ($domain === '') {
+                throw new RuntimeException(
+                    'The hosting platform did not report this account\'s domain, so the deletion '
+                    . 'could not be confirmed. Nothing has been changed.'
+                );
+            }
+            $client->delete('/v1/sites/' . rawurlencode($site), ['confirm_domain' => $domain]);
+        } catch (Throwable $e) {
+            $this->Input->setErrors(['zinn' => ['cancel' => $e->getMessage()]]);
+        }
+        return null;
+    }
+
+    private function requireSiteId($service): string
+    {
+        $value = '';
+        foreach ((array) ($service->fields ?? []) as $field) {
+            if ($field->key === 'zinn_site_id') {
+                $value = trim((string) $field->value);
+            }
+        }
+        if (!self::isSiteId($value)) {
+            throw new RuntimeException('This service has no Zinn site recorded against it. Create the account first.');
+        }
+        return $value;
+    }
+
+    public function getServiceName($service)
+    {
+        foreach ((array) ($service->fields ?? []) as $field) {
+            if ($field->key === 'zinn_domain') {
+                return $field->value;
+            }
+        }
+        return null;
+    }
+
+    public function getPackageServiceName($package, ?array $vars = null)
+    {
+        return isset($vars['zinn_domain']) ? self::formatDomain((string) $vars['zinn_domain']) : null;
+    }
+
+    public function getAdminServiceInfo($service, $package)
+    {
+        $this->view = new View('admin_service_info', 'default');
+        $this->view->base_uri = $this->base_uri;
+        $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        $this->view->set('service_fields', $this->serviceFieldsToObject($service->fields));
+        return $this->view->fetch();
+    }
+
+    public function getClientServiceInfo($service, $package)
+    {
+        return $this->getAdminServiceInfo($service, $package);
+    }
+
+    // ---- client area: open the panel ----------------------------------------------------
+
+    public function getClientTabs($package)
+    {
+        return ['tabClientPanel' => ['name' => Language::_('Zinn.tab_panel', true), 'icon' => 'fas fa-external-link-alt']];
+    }
+
+    public function tabClientPanel($package, $service, ?array $get = null, ?array $post = null, ?array $files = null)
+    {
+        $this->view = new View('tab_client_panel', 'default');
+        $this->view->base_uri = $this->base_uri;
+        $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        $url = '';
+        if (!empty($post)) {
+            try {
+                $site = $this->requireSiteId($service);
+                $response = $this->apiClient()->post('/v1/reseller/services/' . rawurlencode($site) . '/sso', []);
+                $url = (string) ($response['url'] ?? '');
+            } catch (Throwable $e) {
+                $this->Input->setErrors(['zinn' => ['sso' => $e->getMessage()]]);
+            }
+        }
+        $this->view->set('panel_url', $url);
+        $this->view->set('service_id', $service->id ?? 0);
+        return $this->view->fetch();
+    }
+
+    // ---- connection ---------------------------------------------------------------------
+
+    /**
+     * What `api-permissions.json` says the key needs, or null when the file is missing.
+     *
+     * @return array<int,string>|null
+     */
+    public static function neededPermissions(string $file = ''): ?array
+    {
+        $file = $file !== '' ? $file : dirname(__FILE__) . '/api-permissions.json';
+        $raw = is_file($file) ? file_get_contents($file) : false;
+        $decoded = $raw === false ? null : json_decode($raw, true);
+        if (!is_array($decoded) || !isset($decoded['calls'])) {
+            return null;
+        }
+        $needed = [];
+        foreach ((array) $decoded['calls'] as $call) {
+            foreach ((array) ($call['needs'] ?? []) as $scope) {
+                $needed[(string) $scope] = true;
+            }
+        }
+        $list = array_keys($needed);
+        sort($list);
+        return $list;
+    }
+
+    /**
+     * @param array<string,mixed> $program The reseller programme.
+     * @param array<string,mixed> $key     The current API key.
+     * @param array<int,string>|null $needed Permissions the module uses.
+     */
+    public static function connectionProblem(array $program, array $key, ?array $needed): string
+    {
+        $problems = [];
+        if (empty($program['can_sell'])) {
+            $status = (string) ($program['status'] ?? '');
+            $problems[] = 'Your reseller programme is "' . $status . '", so it cannot sell yet.'
+                . ($status === 'suspended' ? ' Contact Zinn support.' : '');
+        }
+        if ($needed === null) {
+            $problems[] = 'The module\'s permission list (api-permissions.json) is missing from its folder,'
+                . ' so the key\'s permissions could not be checked. Re-upload the module.';
+        } else {
+            $missing = array_values(array_diff($needed, array_map('strval', (array) ($key['scopes'] ?? []))));
+            if ($missing !== []) {
+                $problems[] = 'This API key is missing ' . count($missing) . ' permission'
+                    . (count($missing) === 1 ? '' : 's') . ' the module uses: ' . implode(', ', $missing)
+                    . '. Create a key that has them in your Zinn dashboard (Settings, API keys).';
+            }
+        }
+        return $problems === [] ? '' : 'Connected, but orders will fail. ' . implode(' ', $problems);
+    }
+
+    private function connectionCheck(string $url, string $key): string
+    {
+        try {
+            $client = $this->newClient($url, $key);
+            return self::connectionProblem(
+                $client->get('/v1/reseller/program'),
+                $client->get('/v1/api-keys/current'),
+                self::neededPermissions()
+            );
+        } catch (Throwable $e) {
+            return $e->getMessage();
+        }
+    }
+
+    protected function newClient(string $url, string $key): ZinnBlestaClient
+    {
+        require_once dirname(__FILE__) . '/lib/ZinnBlestaClient.php';
+        return new ZinnBlestaClient($url, $key);
+    }
+
+    private function apiClient(): ZinnBlestaClient
+    {
+        $row = $this->getModuleRow();
+        if (!$row) {
+            throw new RuntimeException(Language::_('Zinn.!error.module_row.missing', true));
+        }
+        return $this->newClient((string) $row->meta->api_url, (string) $row->meta->api_key);
+    }
+}

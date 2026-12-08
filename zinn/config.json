@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "name": "Zinn.name",
+  "description": "Zinn.description",
+  "authors": [
+    {
+      "name": "Neil Lock — CEO, Zinn Digital® Ltd",
+      "url": "https://zinndigital.com"
+    }
+  ],
+  "package": {
+    "name_key": "zinn_domain"
+  },
+  "service": {
+    "name_key": "zinn_domain"
+  },
+  "module": {
+    "row": "Zinn.module_row",
+    "rows": "Zinn.module_row_plural",
+    "group": "Zinn.module_group",
+    "row_key": "server_name"
+  },
+  "email_tags": {
+    "module": ["server_name"],
+    "package": ["plan_code"],
+    "service": ["zinn_domain"]
+  }
+}
