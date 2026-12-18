@@ -554,6 +554,13 @@ class Zinn extends Module
             $problems[] = 'Your reseller programme is "' . $status . '", so it cannot sell yet.'
                 . ($status === 'suspended' ? ' Contact Zinn support.' : '');
         }
+        // P7-212: an active programme with no reseller plan has `can_sell` true, and its first
+        // order is refused "This organization has no hosting plan". Absent (older API): not judged.
+        if (($program['has_hosting_plan'] ?? null) === false) {
+            $problems[] = 'You have no reseller plan yet, so your first order will be refused'
+                . ' ("This organization has no hosting plan"). Choose a reseller plan in your Zinn'
+                . ' dashboard, then test again.';
+        }
         if ($needed === null) {
             $problems[] = 'The module\'s permission list (api-permissions.json) is missing from its folder,'
                 . ' so the key\'s permissions could not be checked. Re-upload the module.';
