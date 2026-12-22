@@ -12,7 +12,7 @@ return [
     'db_user' => '',
     'db_password' => '',
     // For reconcile.php: the same API address and key as the module.
-    'api_address' => 'https://api.zinndigital.com',
+    'api_address' => 'https://api.clientsitepanel.com',
     'api_key' => '',
     // How Blesta keeps a Zinn service. Change only if your schema differs.
     'find_sql' => "SELECT s.id, s.status, f.value AS username FROM services s JOIN service_fields f ON f.service_id = s.id AND f.`key` = 'zinn_site_id' WHERE f.value = :site",

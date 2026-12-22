@@ -15,7 +15,7 @@ against a live Blesta install**. Test an order on a staging Blesta before you se
    `components/modules/zinn/zinn.php`.
 2. In Blesta, go to **Settings → Modules → Available**, install **Zinn Digital**, then **Manage**
    and add a module row:
-   - **API address**: `https://api.zinndigital.com`
+   - **API address**: `https://api.clientsitepanel.com`
    - **API key**: your Zinn® API key (stored encrypted).
 3. Create a package with this module and set its fields: the **product line** you are selling
    (`GET /v1/reseller/lines` lists yours), the **stack** (defaults to `wordpress`; the platform
@@ -49,7 +49,7 @@ Blesta without waiting for a poll. A cron job corrects anything a delivery misse
 1. Copy `zinn-webhook-config.sample.php` to `zinn-webhook-config.php` in `components/modules/zinn/` and fill in
    your database, the module's API address and key.
 2. Subscribe your endpoint once with your reseller key:
-   `POST https://api.zinndigital.com/v1/reseller/webhook-subscriptions` with
+   `POST https://api.clientsitepanel.com/v1/reseller/webhook-subscriptions` with
    `{"endpoint": "https://<your Blesta host>/components/modules/zinn/webhook.php"}`. The answer shows the signing secret
    ONCE: paste it into `secrets` (keep two there while you rotate). The platform sends a
    `reseller.webhook_verify` ping first; `webhook.php` answers it.
