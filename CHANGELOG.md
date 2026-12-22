@@ -1,0 +1,25 @@
+# Changelog
+
+Every release is tagged `v<version>` on this repository and published at the same version in
+the Zinn catalogue (`GET https://api.zinndigital.com/v1/plugins/zinn-blesta`). The code reports its
+own version in `MODULE_VERSION`, stamped from that tag at build time.
+
+Newest first. Dates are UTC.
+
+## 2026-12-22
+
+- The module in 60 languages.
+- Signed webhook receiver and service reconcile.
+- Each release ships this changelog.
+
+## 2026-12-19
+
+- Order SEO extras billed to the reseller.
+
+## 2026-12-18
+
+- The connection test names a missing reseller plan; the User-Agent carries the module release.
+
+## 2026-12-08
+
+- First release.
