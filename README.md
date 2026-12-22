@@ -40,6 +40,29 @@ needs):
 ⛔ Do not grant `reseller.manage` to an integration; `reseller.provision` is the key that exists
 so you do not have to.
 
+## Webhooks + reconcile (P7-222)
+
+Zinn tells Blesta the moment a site changes (suspended, unsuspended, deleted, package changed),
+so a hold placed on our side, or a suspend that finishes after the module call returned, reaches
+Blesta without waiting for a poll. A cron job corrects anything a delivery missed.
+
+1. Copy `zinn-webhook-config.sample.php` to `zinn-webhook-config.php` in `components/modules/zinn/` and fill in
+   your database, the module's API address and key.
+2. Subscribe your endpoint once with your reseller key:
+   `POST https://api.zinndigital.com/v1/reseller/webhook-subscriptions` with
+   `{"endpoint": "https://<your Blesta host>/components/modules/zinn/webhook.php"}`. The answer shows the signing secret
+   ONCE: paste it into `secrets` (keep two there while you rotate). The platform sends a
+   `reseller.webhook_verify` ping first; `webhook.php` answers it.
+3. Every delivery is HMAC-SHA256 signed (`X-Zinn-Timestamp`, `X-Zinn-Signature`). A bad or
+   older-than-5-minutes signature is refused with `401` and changes nothing; an event older than
+   the last one applied to a service changes nothing.
+4. Add the reconcile cron (it reads each Zinn service with
+   `GET /v1/reseller/services/<site id>` and prints one line of counts):
+
+   ```
+   */15 * * * * php /path/to/blesta/components/modules/zinn/reconcile.php
+   ```
+
 ## Licence and author
 
 GPL-2.0-or-later. Neil Lock — CEO, Zinn Digital® Ltd. <https://zinndigital.com>

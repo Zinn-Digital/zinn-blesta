@@ -742,6 +742,95 @@ class ZinnBlestaClient
         $store->remember($service['id'], $readAt, 'reconcile');
         return $target;
     }
+
+    /**
+     * P7-222: site status => Blesta status, mirroring the WHMCS module's zinn_siteStatusMap().
+     * Blesta service statuses: in_review is a staff fraud review a delivery never overrides.
+     *
+     * @return array<string,string>
+     */
+    public static function statusMap(): array
+    {
+        return [
+            'pending' => 'pending',
+            'provisioning' => 'pending',
+            'failed' => 'pending',
+            'active' => 'active',
+            'restricted' => 'suspended',
+            'suspended' => 'suspended',
+            'quarantined' => 'suspended',
+            'deleting' => 'canceled',
+            'deleted' => 'canceled',
+        ];
+    }
+
+    /** @return list<string> Blesta statuses a delivery or a reconcile never changes. */
+    public static function lockedStatuses(): array
+    {
+        return ['in_review'];
+    }
+
+    /** The Blesta terminal status: only another terminal event may land on it. */
+    public static function finalStatus(): string
+    {
+        return 'canceled';
+    }
+
+    /**
+     * receiveWebhook() with Blesta's own maps: what the endpoint file calls.
+     *
+     * @param array<string,mixed> $headers
+     * @return array{code:int, body:array<string,mixed>}
+     */
+    public static function receive(string $rawBody, array $headers, ZinnBlestaClientWebhookStore $store, ?int $now = null): array
+    {
+        return self::receiveWebhook(
+            $rawBody,
+            $headers,
+            $store,
+            self::statusMap(),
+            self::lockedStatuses(),
+            self::finalStatus(),
+            $now
+        );
+    }
+
+    /**
+     * P7-222 reconcile cron: read every Zinn service from the platform
+     * (GET /v1/reseller/services/<site id>, through $read) and correct the Blesta status of
+     * any whose delivery never arrived. One unreadable service is counted and skipped, never
+     * the end of the run, so every run reaches every service.
+     *
+     * @param iterable<array{id:string,status:string,site:string}> $services
+     * @param callable(string):array<string,mixed>                 $read
+     * @return array{checked:int, changed:int, failed:int}
+     */
+    public static function reconcileAll(iterable $services, callable $read, ZinnBlestaClientWebhookStore $store, string $readAt): array
+    {
+        $out = ['checked' => 0, 'changed' => 0, 'failed' => 0];
+        foreach ($services as $service) {
+            $out['checked']++;
+            try {
+                $view = $read($service['site']);
+            } catch (\Throwable $e) {
+                $out['failed']++;
+                continue;
+            }
+            $set = self::reconcileService(
+                $view,
+                $service,
+                $store,
+                self::statusMap(),
+                self::lockedStatuses(),
+                self::finalStatus(),
+                $readAt
+            );
+            if ($set !== null) {
+                $out['changed']++;
+            }
+        }
+        return $out;
+    }
 }
 
 /**
