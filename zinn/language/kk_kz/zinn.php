@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP нұсқасы (қосымша)'
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN желісі (тек Footprint-Free үшін; бос = сіз үшін таңдалған)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS желісі (тек Footprint-Free үшін; бос = сіз үшін таңдалған)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN деңгейі (міндетті емес, Footprint-Free жоспарында жоқ; мысалы, өшірулі немесе премиум)';
+$lang['Zinn.package_fields.region'] = 'Аймақ (міндетті емес, Footprint-Free қызметінде жоқ; eu-de сияқты аймақ коды; бос = кез келген аймақ)';
 $lang['Zinn.service_fields.domain'] = 'Домен';
 $lang['Zinn.service_info.domain'] = 'Домен';
 $lang['Zinn.service_info.site'] = 'Сайт';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API мекенжайы https:// таңб�
 $lang['Zinn.!error.api_key.empty'] = 'API кілтін енгізіңіз.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Тариф коды қажет: онсыз хостингте ешқандай тариф болмайды.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Жарамды домен атауын енгізіңіз.';
+$lang['Zinn.tab_region'] = 'Аймақ';
+$lang['Zinn.region.current'] = 'Жұмыс істейді';
+$lang['Zinn.region.moving_to'] = 'Келесіге көшірілуде';
+$lang['Zinn.region.move_to'] = 'Мынаған жылжыту';
+$lang['Zinn.region.save'] = 'Көшіруді бастау';
+$lang['Zinn.region.started'] = 'Көшіру басталды. Көшіру кезінде сайт желіде қалады.';
+$lang['Zinn.region.unavailable'] = 'Бұл аймақ қазір бұл сайтты қабылдай алмайды; басқасын таңдаңыз.';
+$lang['Zinn.region.fee.free'] = 'Тегін: бұл сайттың 12 ай ішіндегі алғашқы көшірілуі.';
+$lang['Zinn.region.fee.reseller'] = '%1$s мәнін Zinn үзінді-көшірмеңізге қосады. Клиентіңізден ақы алынбайды.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Аймақты ауыстыру ақысын көтерме бағаңыз бойынша Zinn үзінді көшірмеңізге қосады. Клиентіңізден ақы алынбайды.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Бұл сайтта аймақ таңдауы жоқ: Footprint-Free сайттарында ешқандай таңдау болмайды, ал бір аймақтық тарифтер тек бір аймақта жұмыс істейді.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Бұл сайтты көшіру қазірдің өзінде орындалуда.';
+$lang['Zinn.region.blocked.not_offered'] = 'Аймақты ауыстыру тіркелгіңізде әлі қолжетімді емес.';
+$lang['Zinn.region.blocked.other'] = 'Жылжытуды қазір бастау мүмкін емес. Әрекетті кейінірек қайталаңыз немесе Zinn қолдау қызметіне хабарласыңыз.';

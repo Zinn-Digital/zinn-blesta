@@ -8,6 +8,8 @@ Newest first. Dates are UTC.
 
 ## 2026-12-24
 
+- Region tab on the service (admin): where the site runs, a Move to list of only the regions that can take it now, and what the move costs you stated before you start it (free, or added to your Zinn statement); your client is never charged.
+- Region package field (not on Footprint-Free, which has no region choice): a region code such as `eu-de`; empty is any region.
 - CDN network and DNS network package fields for Footprint-Free, by real network name ("Chosen for you" first, never none); an optional CDN tier on other lines. The service info shows whether the CDN is on and, when off, why.
 
 ## 2026-12-22

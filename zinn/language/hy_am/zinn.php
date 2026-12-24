@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP տարբերակ (ըստ ցան�
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ցանց (միայն Footprint-Free, դատարկ = ընտրված է ձեզ համար)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ցանց (միայն Footprint-Free-ի համար. դատարկ = ընտրված է ձեզ համար)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN մակարդակ (կամընտիր, Footprint-Free-ում չկա, օրինակ՝ անջատված կամ պրեմիում)';
+$lang['Zinn.package_fields.region'] = 'Տարածաշրջան (կամընտիր, Footprint-Free-ում չկա, տարածաշրջանի կոդ, ինչպիսին է eu-de-ն, դատարկ = ցանկացած տարածաշրջան)';
 $lang['Zinn.service_fields.domain'] = 'Դոմեն';
 $lang['Zinn.service_info.domain'] = 'Դոմեն';
 $lang['Zinn.service_info.site'] = 'Կայք';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API-ի հասցեն պետք է սկսվ�
 $lang['Zinn.!error.api_key.empty'] = 'Խնդրում ենք մուտքագրել API բանալի:';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Պահանջվում է սակագնային պլանի կոդ․ առանց դրա հոսթինգը որևէ սակագնային պլան չի ունենա։';
 $lang['Zinn.!error.zinn_domain.format'] = 'Խնդրում ենք մուտքագրել վավեր դոմենային անուն:';
+$lang['Zinn.tab_region'] = 'Տարածաշրջան';
+$lang['Zinn.region.current'] = 'Գործարկվում է';
+$lang['Zinn.region.moving_to'] = 'Տեղափոխում դեպի';
+$lang['Zinn.region.move_to'] = 'Տեղափոխել';
+$lang['Zinn.region.save'] = 'Սկսել տեղափոխումը';
+$lang['Zinn.region.started'] = 'Տեղափոխումը սկսվել է: Տեղափոխման ընթացքում կայքը մնում է հասանելի առցանց:';
+$lang['Zinn.region.unavailable'] = 'Այդ տարածաշրջանը չի կարող ընդունել այս կայքը հիմա. ընտրեք մեկ ուրիշը:';
+$lang['Zinn.region.fee.free'] = 'Անվճար՝ այս կայքի առաջին տեղափոխումը 12 ամսվա ընթացքում։';
+$lang['Zinn.region.fee.reseller'] = 'Ավելացնում է %1$s-ը ձեր Zinn-ի քաղվածքին: Ձեր հաճախորդից գումար չի գանձվում:';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Ավելացնում է տարածաշրջանի տեղափոխման վճարը ձեր մեծածախ գնով ձեր Zinn քաղվածքին: Ձեր հաճախորդից գումար չի գանձվում:';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Այս կայքը չունի տարածաշրջանի ընտրություն. Footprint-Free կայքերը չունեն այն, իսկ մեկ տարածաշրջանի համար նախատեսված սակագները գործում են միայն մեկ տարածաշրջանում:';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Այս կայքի տեղափոխումն արդեն ընթացքի մեջ է:';
+$lang['Zinn.region.blocked.not_offered'] = 'Տարածաշրջանի տեղափոխումները դեռ հասանելի չեն ձեր հաշվում:';
+$lang['Zinn.region.blocked.other'] = 'Տեղափոխումը հնարավոր չէ սկսել հիմա: Փորձեք ավելի ուշ կամ կապ հաստատեք Zinn աջակցության հետ:';

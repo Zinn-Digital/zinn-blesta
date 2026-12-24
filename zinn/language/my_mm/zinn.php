@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP ဗားရှင်း (ရွ
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ကွန်ရက် (Footprint-Free အတွက်သာ၊ အလွတ် = သင့်အတွက် ရွေးချယ်ပေးထားသည်)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ကွန်ရက် (Footprint-Free အတွက်သာ၊ အလွတ် = သင့်အတွက် ရွေးချယ်ပေးထားသည်)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN အဆင့် (စိတ်ကြိုက်ဖြစ်သည်၊ Footprint-Free တွင် မရနိုင်ပါ၊ ဥပမာ- ပိတ်ထားသည် သို့မဟုတ် ပရီမီယံ)';
+$lang['Zinn.package_fields.region'] = 'ဒေသ (ရွေးချယ်နိုင်သည်၊ Footprint-Free တွင် မပါပါ၊ eu-de ကဲ့သို့သော ဒေသကုဒ်၊ အလွတ် = မည်သည့်ဒေသမဆို)';
 $lang['Zinn.service_fields.domain'] = 'ဒိုမိန်း';
 $lang['Zinn.service_info.domain'] = 'ဒိုမိန်း';
 $lang['Zinn.service_info.site'] = 'ဆိုက်';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API လိပ်စာသည် https:// 
 $lang['Zinn.!error.api_key.empty'] = 'ကျေးဇူးပြု၍ API သော့တစ်ခု ထည့်သွင်းပါ။';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'အစီအစဉ်ကုဒ် လိုအပ်ပါသည်- ၎င်းမပါရှိဘဲ ဟို့စ်တင်းတွင် မည်သည့်အစီအစဉ်မျှ ပါဝင်မည်မဟုတ်ပါ။';
 $lang['Zinn.!error.zinn_domain.format'] = 'တရားဝင်သော ဒိုမိန်းအမည်ကို ထည့်သွင်းပါ။';
+$lang['Zinn.tab_region'] = 'ဒေသ';
+$lang['Zinn.region.current'] = 'လည်ပတ်နေသည့်နေရာ';
+$lang['Zinn.region.moving_to'] = 'သို့ ရွှေ့နေသည်';
+$lang['Zinn.region.move_to'] = 'သို့ ရွှေ့ပါ';
+$lang['Zinn.region.save'] = 'ရွှေ့ပြောင်းခြင်းကို စတင်ပါ';
+$lang['Zinn.region.started'] = 'ရွှေ့ပြောင်းခြင်း စတင်ပါပြီ။ ဆိုက်ကို ရွှေ့ပြောင်းနေစဉ် အွန်လိုင်းတွင် ဆက်ရှိနေမည်ဖြစ်ပါသည်။';
+$lang['Zinn.region.unavailable'] = 'ထိုဒေသသည် ဤဆိုက်ကို ယခု လက်မခံနိုင်ပါ၊ အခြားတစ်ခုကို ရွေးချယ်ပါ။';
+$lang['Zinn.region.fee.free'] = 'အခမဲ့- ၁၂ လအတွင်း ဤဆိုက်၏ ပထမဆုံး ပြောင်းရွှေ့မှု။';
+$lang['Zinn.region.fee.reseller'] = 'သင်၏ Zinn စာရင်းရှင်းတမ်းသို့ %1$s ကို ထည့်သွင်းပေးသည်။ သင်၏ သုံးစွဲသူထံမှ ငွေကောက်ခံမည်မဟုတ်ပါ။';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'သင့်လက်ကားစျေးနှုန်းဖြင့် ဒေသရွှေ့ပြောင်းခြင်းဆိုင်ရာ အခကြေးငွေကို သင့် Zinn ငွေစာရင်းရှင်းတမ်းထဲသို့ ထည့်သွင်းပေးပါသည်။ သင့်သုံးစွဲသူထံမှ အခကြေးငွေ မယူပါ။';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ဤဆိုက်တွင် ဒေသရွေးချယ်စရာ မရှိပါ- Footprint-Free ဆိုက်များတွင် မည်သည့်ရွေးချယ်စရာမျှ မရှိသည့်အပြင် ဒေသတစ်ခုတည်းအတွက် အစီအစဉ်များသည် ဒေသတစ်ခုတည်း၌သာ အလုပ်လုပ်ပါသည်။';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ဤဆိုက်ကို ရွှေ့ပြောင်းခြင်းကို လုပ်ဆောင်နေဆဲဖြစ်ပါသည်။';
+$lang['Zinn.region.blocked.not_offered'] = 'သင့်အကောင့်တွင် ဒေသ ပြောင်းရွှေ့မှုများကို မရရှိနိုင်သေးပါ။';
+$lang['Zinn.region.blocked.other'] = 'ရွှေ့ပြောင်းခြင်းကို ယခု စတင်၍မရပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် Zinn အကူအညီထံ ဆက်သွယ်ပါ။';

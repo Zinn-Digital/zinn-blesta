@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'Έκδοση PHP (προαιρετι
 $lang['Zinn.package_fields.cdn_vendor'] = 'Δίκτυο CDN (μόνο για Footprint-Free, κενό = επιλέγεται για εσάς)';
 $lang['Zinn.package_fields.dns_vendor'] = 'Δίκτυο DNS (μόνο για Footprint-Free, κενό = επιλέγεται για εσάς)';
 $lang['Zinn.package_fields.cdn_tier'] = 'Επίπεδο CDN (προαιρετικό, όχι στο Footprint-Free, π.χ. ανενεργό ή premium)';
+$lang['Zinn.package_fields.region'] = 'Περιοχή (προαιρετικό, όχι στο Footprint-Free· κωδικός περιοχής όπως eu-de· κενό = οποιαδήποτε περιοχή)';
 $lang['Zinn.service_fields.domain'] = 'Τομέας';
 $lang['Zinn.service_info.domain'] = 'Τομέας';
 $lang['Zinn.service_info.site'] = 'Ιστότοπος';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'Η διεύθυνση API πρέπει ν
 $lang['Zinn.!error.api_key.empty'] = 'Παρακαλώ εισαγάγετε ένα κλειδί API.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Απαιτείται ένας κωδικός προγράμματος: χωρίς αυτόν η φιλοξενία δεν θα διαθέτει κανένα πρόγραμμα.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Παρακαλούμε εισαγάγετε ένα έγκυρο όνομα τομέα.';
+$lang['Zinn.tab_region'] = 'Περιοχή';
+$lang['Zinn.region.current'] = 'Εκτελείται σε';
+$lang['Zinn.region.moving_to'] = 'Μετακίνηση σε';
+$lang['Zinn.region.move_to'] = 'Μετακίνηση σε';
+$lang['Zinn.region.save'] = 'Έναρξη της μεταφοράς';
+$lang['Zinn.region.started'] = 'Η μεταφορά ξεκίνησε. Ο ιστότοπος παραμένει online κατά τη μεταφορά του.';
+$lang['Zinn.region.unavailable'] = 'Αυτή η περιοχή δεν μπορεί να δεχτεί αυτόν τον ιστότοπο αυτή τη στιγμή· επιλέξτε άλλη.';
+$lang['Zinn.region.fee.free'] = 'Δωρεάν: η πρώτη μεταφορά αυτού του ιστότοπου σε 12 μήνες.';
+$lang['Zinn.region.fee.reseller'] = 'Προσθέτει το %1$s στην κίνηση λογαριασμού σας στο Zinn. Ο πελάτης σας δεν χρεώνεται.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Προσθέτει το τέλος μετακίνησης περιοχής στη χονδρική σας τιμή στην κατάσταση λογαριασμού Zinn. Ο πελάτης σας δεν χρεώνεται.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Αυτός ο ιστότοπος δεν έχει επιλογή περιοχής: οι ιστότοποι με Footprint-Free δεν έχουν καμία, και τα πλάνα μίας περιοχής εκτελούνται μόνο σε μία περιοχή.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Μια μεταφορά αυτού του ιστότοπου βρίσκεται ήδη σε εξέλιξη.';
+$lang['Zinn.region.blocked.not_offered'] = 'Οι μεταφορές περιοχής δεν προσφέρονται ακόμη στον λογαριασμό σας.';
+$lang['Zinn.region.blocked.other'] = 'Δεν είναι δυνατή η έναρξη της μεταφοράς τώρα. Δοκιμάστε ξανά αργότερα ή επικοινωνήστε με την υποστήριξη της Zinn.';

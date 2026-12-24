@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP ಆವೃತ್ತಿ (ಐಚ್
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ನೆಟ್‌ವರ್ಕ್ (Footprint-Free ಮಾತ್ರ; ಖಾಲಿ = ನಿಮಗಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ನೆಟ್‌ವರ್ಕ್ (Footprint-Free ಗೆ ಮಾತ್ರ; ಖಾಲಿ = ನಿಮಗಾಗಿ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN ಹಂತ (ಐಚ್ಛಿಕ, Footprint-Free ನಲ್ಲಿ ಇಲ್ಲ; ಉದಾಹರಣೆಗೆ ಆಫ್ ಅಥವಾ ಪ್ರೀಮಿಯಂ)';
+$lang['Zinn.package_fields.region'] = 'ಪ್ರದೇಶ (ಐಚ್ಛಿಕ, Footprint-Free ನಲ್ಲಿ ಇಲ್ಲ; eu-de ನಂತಹ ಪ್ರದೇಶ ಕೋಡ್; ಖಾಲಿ = ಯಾವುದೇ ಪ್ರದೇಶ)';
 $lang['Zinn.service_fields.domain'] = 'ಡೊಮೇನ್';
 $lang['Zinn.service_info.domain'] = 'ಡೊಮೇನ್';
 $lang['Zinn.service_info.site'] = 'ಸೈಟ್';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API ವಿಳಾಸವು https:// ನೊ
 $lang['Zinn.!error.api_key.empty'] = 'ದಯವಿಟ್ಟು API ಕೀಯನ್ನು ನಮೂದಿಸಿ.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ಯೋಜನೆಯ ಕೋಡ್ ಅಗತ್ಯವಿದೆ: ಅದಿಲ್ಲದೆ ಹೋಸ್ಟಿಂಗ್ ಯಾವುದೇ ಯೋಜನೆಯನ್ನು ಹೊಂದಿರುವುದಿಲ್ಲ.';
 $lang['Zinn.!error.zinn_domain.format'] = 'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಡೊಮೇನ್ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.';
+$lang['Zinn.tab_region'] = 'ಪ್ರದೇಶ';
+$lang['Zinn.region.current'] = 'ಇದರಲ್ಲಿ ಚಲಿಸುತ್ತದೆ';
+$lang['Zinn.region.moving_to'] = 'ಇಲ್ಲಿಗೆ ಸ್ಥಳಾಂತರಿಸಲಾಗುತ್ತಿದೆ';
+$lang['Zinn.region.move_to'] = 'ಇಲ್ಲಿಗೆ ಸರಿಸಿ';
+$lang['Zinn.region.save'] = 'ಸ್ಥಳಾಂತರವನ್ನು ಪ್ರಾರಂಭಿಸಿ';
+$lang['Zinn.region.started'] = 'ವರ್ಗಾವಣೆ ಪ್ರಾರಂಭವಾಗಿದೆ. ವರ್ಗಾವಣೆಯಾಗುವಾಗ ಸೈಟ್ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರುತ್ತದೆ.';
+$lang['Zinn.region.unavailable'] = 'ಆ ಪ್ರದೇಶವು ಈಗ ಈ ಸೈಟ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ; ಇನ್ನೊಂದನ್ನು ಆರಿಸಿ.';
+$lang['Zinn.region.fee.free'] = 'ಉಚಿತ: 12 ತಿಂಗಳುಗಳಲ್ಲಿ ಈ ಸೈಟ್‌ನ ಮೊದಲ ವರ್ಗಾವಣೆ.';
+$lang['Zinn.region.fee.reseller'] = 'ನಿಮ್ಮ Zinn ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗೆ %1$s ಅನ್ನು ಸೇರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಕ್ಲೈಂಟ್‌ಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುವುದಿಲ್ಲ.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'ನಿಮ್ಮ ಸಗಟು ಬೆಲೆಯಲ್ಲಿ ಪ್ರದೇಶ ವರ್ಗಾವಣೆ ಶುಲ್ಕವನ್ನು ನಿಮ್ಮ Zinn ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗೆ ಸೇರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಕ್ಲೈಂಟ್‌ಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುವುದಿಲ್ಲ.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ಈ ಸೈಟ್ ಯಾವುದೇ ಪ್ರದೇಶದ ಆಯ್ಕೆಯನ್ನು ಹೊಂದಿಲ್ಲ: Footprint-Free ಸೈಟ್‌ಗಳು ಯಾವುದನ್ನೂ ಹೊಂದಿಲ್ಲ, ಮತ್ತು ಏಕ-ಪ್ರದೇಶದ ಯೋಜನೆಗಳು ಕೇವಲ ಒಂದು ಪ್ರದೇಶದಲ್ಲಿ ಮಾತ್ರ ರನ್ ಆಗುತ್ತವೆ.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ಈ ಸೈಟ್‌ನ ಸ್ಥಳಾಂತರವು ಈಗಾಗಲೇ ಪ್ರಗತಿಯಲ್ಲಿದೆ.';
+$lang['Zinn.region.blocked.not_offered'] = 'ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಪ್ರದೇಶ ಸ್ಥಳಾಂತರಗಳನ್ನು ಇನ್ನೂ ನೀಡಲಾಗುತ್ತಿಲ್ಲ.';
+$lang['Zinn.region.blocked.other'] = 'ವರ್ಗಾವಣೆಯನ್ನು ಈಗ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ Zinn ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ.';

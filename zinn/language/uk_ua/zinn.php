@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'Версія PHP (необов’я�
 $lang['Zinn.package_fields.cdn_vendor'] = 'Мережа CDN (лише для Footprint-Free; порожньо = вибрано для вас)';
 $lang['Zinn.package_fields.dns_vendor'] = 'Мережа DNS (тільки для Footprint-Free; порожньо = вибрано для вас)';
 $lang['Zinn.package_fields.cdn_tier'] = 'Рівень CDN (необов\'язково, не для Footprint-Free; наприклад, вимкнено або преміум)';
+$lang['Zinn.package_fields.region'] = 'Регіон (необов\'язково, немає у Footprint-Free; код регіону, такий як eu-de; порожньо = будь-який регіон)';
 $lang['Zinn.service_fields.domain'] = 'Домен';
 $lang['Zinn.service_info.domain'] = 'Домен';
 $lang['Zinn.service_info.site'] = 'Сайт';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'Адреса API має починати�
 $lang['Zinn.!error.api_key.empty'] = 'Будь ласка, введіть ключ API.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Потрібен код тарифного плану: без нього хостинг не матиме жодного тарифного плану.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Будь ласка, введіть дійсну назву домену.';
+$lang['Zinn.tab_region'] = 'Регіон';
+$lang['Zinn.region.current'] = 'Працює в';
+$lang['Zinn.region.moving_to'] = 'Переміщення до';
+$lang['Zinn.region.move_to'] = 'Перемістити до';
+$lang['Zinn.region.save'] = 'Почати перенесення';
+$lang['Zinn.region.started'] = 'Перенесення розпочалося. Сайт залишається доступним онлайн під час перенесення.';
+$lang['Zinn.region.unavailable'] = 'Цей регіон зараз не може прийняти цей сайт; виберіть інший.';
+$lang['Zinn.region.fee.free'] = 'Безкоштовно: перше перенесення цього сайту за 12 місяців.';
+$lang['Zinn.region.fee.reseller'] = 'Додає %1$s до вашої виписки Zinn. З вашого клієнта плата не стягується.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Додає плату за перенесення регіону за вашою оптовою ціною до вашої виписки Zinn. З вашого клієнта плата не стягується.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Для цього сайту немає вибору регіону: сайти Footprint-Free його не мають, а тарифи для одного регіону працюють лише в одному регіоні.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Переміщення цього сайту вже триває.';
+$lang['Zinn.region.blocked.not_offered'] = 'Переміщення між регіонами ще не доступне для вашого облікового запису.';
+$lang['Zinn.region.blocked.other'] = 'Не вдалося розпочати переміщення зараз. Спробуйте пізніше або зверніться до служби підтримки Zinn.';

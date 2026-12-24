@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP आवृत्ती (पर्
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN नेटवर्क (फक्त Footprint-Free; रिक्त = तुमच्यासाठी निवडलेले)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS नेटवर्क (फक्त Footprint-Free साठी; रिक्त = तुमच्यासाठी निवडलेले)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN स्तर (पर्यायी, Footprint-Free वर नाही; उदा. बंद किंवा प्रीमियम)';
+$lang['Zinn.package_fields.region'] = 'प्रदेश (पर्यायी, Footprint-Free वर नाही; eu-de सारखा प्रदेश कोड; रिकामे = कोणताही प्रदेश)';
 $lang['Zinn.service_fields.domain'] = 'डोमेन';
 $lang['Zinn.service_info.domain'] = 'डोमेन';
 $lang['Zinn.service_info.site'] = 'साइट';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API पत्ता https:// ने स�
 $lang['Zinn.!error.api_key.empty'] = 'कृपया API की प्रविष्ट करा.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'प्लॅन कोड आवश्यक आहे: त्याशिवाय होस्टिंगमध्ये कोणताही प्लॅन नसेल.';
 $lang['Zinn.!error.zinn_domain.format'] = 'कृपया वैध डोमेन नाव प्रविष्ट करा.';
+$lang['Zinn.tab_region'] = 'प्रदेश';
+$lang['Zinn.region.current'] = 'यामध्ये चालते';
+$lang['Zinn.region.moving_to'] = 'येथे हलवत आहे';
+$lang['Zinn.region.move_to'] = 'येथे हलवा';
+$lang['Zinn.region.save'] = 'स्थलांतर सुरू करा';
+$lang['Zinn.region.started'] = 'स्थलांतर सुरू झाले आहे. स्थलांतर होत असताना साइट ऑनलाइन राहील.';
+$lang['Zinn.region.unavailable'] = 'हा प्रदेश सध्या ही साइट घेऊ शकत नाही; दुसरा निवडा.';
+$lang['Zinn.region.fee.free'] = 'विनामूल्य: 12 महिन्यांत या साइटचे पहिले स्थलांतर.';
+$lang['Zinn.region.fee.reseller'] = 'तुमच्या Zinn स्टेटमेंटमध्ये %1$s जोडते. तुमच्या क्लायंटकडून शुल्क आकारले जात नाही.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'प्रदेश-बदलण्याचे शुल्क तुमच्या घाऊक किमतीत तुमच्या Zinn स्टेटमेंटमध्ये जोडते. तुमच्या क्लायंटकडून शुल्क आकारले जात नाही.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'या साइटसाठी प्रदेश निवडण्याचा पर्याय नाही: Footprint-Free साइट्समध्ये कोणताही पर्याय नसतो, आणि एकल-प्रदेश प्लॅन्स फक्त एका प्रदेशात चालतात.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'या साइटचे स्थलांतर आधीच सुरू आहे.';
+$lang['Zinn.region.blocked.not_offered'] = 'तुमच्या खात्यावर अद्याप प्रदेश स्थलांतराची सुविधा उपलब्ध नाही.';
+$lang['Zinn.region.blocked.other'] = 'स्थलांतर आता सुरू करता येणार नाही. नंतर पुन्हा प्रयत्न करा किंवा Zinn मदतीशी संपर्क साधा.';

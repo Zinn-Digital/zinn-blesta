@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP ਵਰਜਨ (ਵਿਕਲਪਿ
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ਨੈੱਟਵਰਕ (ਸਿਰਫ਼ Footprint-Free; ਖਾਲੀ = ਤੁਹਾਡੇ ਲਈ ਚੁਣਿਆ ਗਿਆ)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ਨੈੱਟਵਰਕ (ਸਿਰਫ਼ Footprint-Free ਲਈ; ਖ਼ਾਲੀ = ਤੁਹਾਡੇ ਲਈ ਚੁਣਿਆ ਗਿਆ)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN ਪੱਧਰ (ਵਿਕਲਪਿਕ, Footprint-Free \'ਤੇ ਨਹੀਂ; ਉਦਾਹਰਨ ਲਈ ਬੰਦ ਜਾਂ ਪ੍ਰੀਮੀਅਮ)';
+$lang['Zinn.package_fields.region'] = 'ਖੇਤਰ (ਵਿਕਲਪਿਕ, Footprint-Free \'ਤੇ ਨਹੀਂ; ਖੇਤਰ ਕੋਡ ਜਿਵੇਂ ਕਿ eu-de; ਖਾਲੀ = ਕੋਈ ਵੀ ਖੇਤਰ)';
 $lang['Zinn.service_fields.domain'] = 'ਡੋਮੇਨ';
 $lang['Zinn.service_info.domain'] = 'ਡੋਮੇਨ';
 $lang['Zinn.service_info.site'] = 'ਸਾਈਟ';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API ਪਤਾ https:// ਨਾਲ ਸ਼�
 $lang['Zinn.!error.api_key.empty'] = 'ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ API ਕੁੰਜੀ ਦਰਜ ਕਰੋ।';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ਪਲਾਨ ਕੋਡ ਲੋੜੀਂਦਾ ਹੈ: ਇਸ ਤੋਂ ਬਿਨਾਂ ਹੋਸਟਿੰਗ ਵਿੱਚ ਕੋਈ ਪਲਾਨ ਨਹੀਂ ਹੋਵੇਗਾ।';
 $lang['Zinn.!error.zinn_domain.format'] = 'ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਡੋਮੇਨ ਨਾਮ ਦਰਜ ਕਰੋ।';
+$lang['Zinn.tab_region'] = 'ਖੇਤਰ';
+$lang['Zinn.region.current'] = 'ਇਸ ਵਿੱਚ ਚੱਲਦਾ ਹੈ';
+$lang['Zinn.region.moving_to'] = 'ਇੱਥੇ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ';
+$lang['Zinn.region.move_to'] = 'ਇੱਥੇ ਭੇਜੋ';
+$lang['Zinn.region.save'] = 'ਮਾਈਗ੍ਰੇਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ';
+$lang['Zinn.region.started'] = 'ਮਾਈਗ੍ਰੇਸ਼ਨ ਸ਼ੁਰੂ ਹੋ ਗਈ ਹੈ। ਮਾਈਗ੍ਰੇਟ ਹੋਣ ਦੌਰਾਨ ਸਾਈਟ ਔਨਲਾਈਨ ਰਹਿੰਦੀ ਹੈ।';
+$lang['Zinn.region.unavailable'] = 'ਉਹ ਖੇਤਰ ਹੁਣ ਇਸ ਸਾਈਟ ਨੂੰ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਸਕਦਾ; ਕੋਈ ਹੋਰ ਚੁਣੋ।';
+$lang['Zinn.region.fee.free'] = 'ਮੁਫ਼ਤ: 12 ਮਹੀਨਿਆਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਦਾ ਪਹਿਲਾ ਤਬਾਦਲਾ।';
+$lang['Zinn.region.fee.reseller'] = 'ਤੁਹਾਡੇ Zinn ਸਟੇਟਮੈਂਟ ਵਿੱਚ %1$s ਜੋੜਦਾ ਹੈ। ਤੁਹਾਡੇ ਗਾਹਕ ਤੋਂ ਕੋਈ ਖਰਚਾ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ ਹੈ।';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'ਤੁਹਾਡੀ ਥੋਕ ਕੀਮਤ \'ਤੇ ਖੇਤਰ-ਬਦਲੀ ਫੀਸ ਤੁਹਾਡੇ Zinn ਸਟੇਟਮੈਂਟ ਵਿੱਚ ਜੋੜਦਾ ਹੈ। ਤੁਹਾਡੇ ਗਾਹਕ ਤੋਂ ਕੋਈ ਖਰਚਾ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ।';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ਇਸ ਸਾਈਟ ਲਈ ਖੇਤਰ ਦੀ ਕੋਈ ਚੋਣ ਨਹੀਂ ਹੈ: Footprint-Free ਸਾਈਟਾਂ ਕੋਲ ਕੋਈ ਵਿਕਲਪ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਇਕਹਿਰੇ-ਖੇਤਰ ਵਾਲੇ ਪਲਾਨ ਸਿਰਫ਼ ਇੱਕ ਖੇਤਰ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ਇਸ ਸਾਈਟ ਨੂੰ ਤਬਦੀਲ ਕਰਨ ਦੀ ਪ੍ਰਕਿਰਿਆ ਪਹਿਲਾਂ ਹੀ ਜਾਰੀ ਹੈ।';
+$lang['Zinn.region.blocked.not_offered'] = 'ਤੁਹਾਡੇ ਖਾਤੇ \'ਤੇ ਅਜੇ ਖੇਤਰ ਤਬਦੀਲੀਆਂ ਦੀ ਪੇਸ਼ਕਸ਼ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।';
+$lang['Zinn.region.blocked.other'] = 'ਤਬਦੀਲੀ ਹੁਣ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਦੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ Zinn ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।';

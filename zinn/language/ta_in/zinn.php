@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP பதிப்பு (விர
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN நெட்வொர்க் (Footprint-Free மட்டும்; காலியாக இருந்தால் = உங்களுக்காக தேர்ந்தெடுக்கப்பட்டது)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS நெட்வொர்க் (Footprint-Free-க்கு மட்டும்; காலியாக இருந்தால் = உங்களுக்காகத் தேர்ந்தெடுக்கப்பட்டது)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN அடுக்கு (விருப்பத்தேர்வு, Footprint-Free-இல் இல்லை; எ.கா. முடக்கப்பட்டது அல்லது பிரீமியம்)';
+$lang['Zinn.package_fields.region'] = 'பிராந்தியம் (விருப்பத்திற்குரியது, Footprint-Free-இல் இல்லை; eu-de போன்ற பிராந்தியக் குறியீடு; காலியாக இருந்தால் = ஏதேனும் ஒரு பிராந்தியம்)';
 $lang['Zinn.service_fields.domain'] = 'டொமைன்';
 $lang['Zinn.service_info.domain'] = 'டொமைன்';
 $lang['Zinn.service_info.site'] = 'தளம்';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API முகவரி https:// உடன
 $lang['Zinn.!error.api_key.empty'] = 'API விசையை உள்ளிடவும்.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'திட்டக் குறியீடு தேவை: அது இல்லாமல் ஹோஸ்டிங்கில் எந்தத் திட்டமும் இருக்காது.';
 $lang['Zinn.!error.zinn_domain.format'] = 'சரியான டொமைன் பெயரை உள்ளிடவும்.';
+$lang['Zinn.tab_region'] = 'பிராந்தியம்';
+$lang['Zinn.region.current'] = 'இயங்குவது';
+$lang['Zinn.region.moving_to'] = 'இதற்கு நகர்த்தப்படுகிறது';
+$lang['Zinn.region.move_to'] = 'இதற்கு நகர்த்தவும்';
+$lang['Zinn.region.save'] = 'இடமாற்றத்தைத் தொடங்கு';
+$lang['Zinn.region.started'] = 'இடமாற்றம் தொடங்கிவிட்டது. தளம் இடமாற்றப்படும் போது ஆன்லைனில் இருக்கும்.';
+$lang['Zinn.region.unavailable'] = 'அந்தப் பிராந்தியம் இப்போது இந்தத் தளத்தை ஏற்க முடியாது; வேறொன்றைத் தேர்ந்தெடுக்கவும்.';
+$lang['Zinn.region.fee.free'] = 'இலவசம்: 12 மாதங்களில் இந்த தளத்தின் முதல் இடமாற்றம்.';
+$lang['Zinn.region.fee.reseller'] = 'உங்கள் Zinn அறிக்கையில் %1$s-ஐச் சேர்க்கிறது. உங்கள் கிளையன்ட்டிடம் கட்டணம் வசூலிக்கப்படாது.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'உங்கள் பிராந்தியம் மாற்றுக் கட்டணத்தை உங்களின் மொத்த விலையில் உங்கள் Zinn கணக்கு அறிக்கையில் சேர்க்கிறது. உங்கள் கிளையன்ட்டிடம் கட்டணம் வசூலிக்கப்படாது.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'இந்தத் தளம் எந்தவொரு பிராந்தியத் தேர்வையும் கொண்டிருக்கவில்லை: Footprint-Free தளங்கள் எதையும் கொண்டிருக்கவில்லை, மேலும் ஒற்றைப் பிராந்தியத் திட்டங்கள் ஒரேயொரு பிராந்தியத்தில் மட்டுமே இயங்கும்.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'இந்த தளத்தின் இடமாற்றம் ஏற்கனவே செயல்பாட்டில் உள்ளது.';
+$lang['Zinn.region.blocked.not_offered'] = 'உங்கள் கணக்கில் பிராந்திய மாற்றங்கள் இன்னும் வழங்கப்படவில்லை.';
+$lang['Zinn.region.blocked.other'] = 'இடமாற்றத்தை இப்போது தொடங்க முடியாது. பிறகு மீண்டும் முயலவும் அல்லது Zinn ஆதரவைத் தொடர்பு கொள்ளவும்.';

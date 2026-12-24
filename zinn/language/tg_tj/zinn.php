@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'Версияи PHP (ихтиёрӣ)'
 $lang['Zinn.package_fields.cdn_vendor'] = 'Шабакаи CDN (танҳо барои Footprint-Free; холӣ = барои шумо интихобшуда)';
 $lang['Zinn.package_fields.dns_vendor'] = 'Шабакаи DNS (танҳо барои Footprint-Free; холӣ = барои шумо интихобшуда)';
 $lang['Zinn.package_fields.cdn_tier'] = 'Сатҳи CDN (ихтиёрӣ, на дар Footprint-Free; масалан хомӯш ё олӣ)';
+$lang['Zinn.package_fields.region'] = 'Минтақа (ихтиёрӣ, дар Footprint-Free нест; коди минтақа ба мисли eu-de; холӣ = ҳама гуна минтақа)';
 $lang['Zinn.service_fields.domain'] = 'Домен';
 $lang['Zinn.service_info.domain'] = 'Домен';
 $lang['Zinn.service_info.site'] = 'Сомона';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'Нишонии API бояд бо https://
 $lang['Zinn.!error.api_key.empty'] = 'Лутфан, калиди API-ро ворид кунед.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Рамзи тарофа лозим аст: бе он хостинг ҳеҷ тарофае нахоҳад дошт.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Лутфан як номи дурусти доменро ворид кунед.';
+$lang['Zinn.tab_region'] = 'Минтақа';
+$lang['Zinn.region.current'] = 'Иҷро мешавад дар';
+$lang['Zinn.region.moving_to'] = 'Интиқол ба';
+$lang['Zinn.region.move_to'] = 'Интиқол ба';
+$lang['Zinn.region.save'] = 'Оғози кӯчонидан';
+$lang['Zinn.region.started'] = 'Кӯчониш оғоз ёфт. Сомона дар ҷараёни кӯчониш фаъол мемонад.';
+$lang['Zinn.region.unavailable'] = 'Ин минтақа ҳоло наметавонад ин сомонаро қабул кунад; дигареро интихоб кунед.';
+$lang['Zinn.region.fee.free'] = 'Ройгон: аввалин кӯчонидани ин сомона дар давоми 12 моҳ.';
+$lang['Zinn.region.fee.reseller'] = 'Ба ҳисоботи Zinn-и шумо %1$s илова мекунад. Аз муштарии шумо маблағ ситонида намешавад.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Пардохти интиқоли минтақаро бо нархи яклухти шумо ба ҳисоботи Zinn-и шумо илова мекунад. Аз муштарии шумо маблағ гирифта намешавад.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Ин сомона интихоби минтақа надорад: сомонаҳои Footprint-Free онро умуман надоранд ва тарофаҳои дорои як минтақа танҳо дар як минтақа кор мекунанд.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Интиқоли ин сомона аллакай идома дорад.';
+$lang['Zinn.region.blocked.not_offered'] = 'Интиқоли минтақа дар ҳисоби шумо то ҳол пешниҳод нашудааст.';
+$lang['Zinn.region.blocked.other'] = 'Интиқолро ҳоло оғоз кардан мумкин нест. Баъдтар дубора кӯшиш кунед ё ба дастгирии Zinn муроҷиат намоед.';

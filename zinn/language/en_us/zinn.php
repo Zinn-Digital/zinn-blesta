@@ -40,6 +40,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP version (optional)';
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN network (Footprint-Free only; empty = chosen for you)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS network (Footprint-Free only; empty = chosen for you)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN tier (optional, not on Footprint-Free; e.g. off or premium)';
+$lang['Zinn.package_fields.region'] = 'Region (optional, not on Footprint-Free; a region code such as eu-de; empty = any region)';
 
 // Service fields and views
 $lang['Zinn.service_fields.domain'] = 'Domain';
@@ -68,3 +69,19 @@ $lang['Zinn.!error.api_url.format'] = 'The API address must start with https://.
 $lang['Zinn.!error.api_key.empty'] = 'Please enter an API key.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'A plan code is required: without it the hosting would carry no plan.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Please enter a valid domain name.';
+
+// P7-230: the admin Region tab.
+$lang['Zinn.tab_region'] = 'Region';
+$lang['Zinn.region.current'] = 'Runs in';
+$lang['Zinn.region.moving_to'] = 'Moving to';
+$lang['Zinn.region.move_to'] = 'Move to';
+$lang['Zinn.region.save'] = 'Start the move';
+$lang['Zinn.region.started'] = 'The move has started. The site stays online while it moves.';
+$lang['Zinn.region.unavailable'] = 'That region cannot take this site now; choose another.';
+$lang['Zinn.region.fee.free'] = 'Free: the first move of this site in 12 months.';
+$lang['Zinn.region.fee.reseller'] = 'Adds %1$s to your Zinn statement. Your client is not charged.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Adds the region-move fee at your wholesale price to your Zinn statement. Your client is not charged.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'This site has no region choice: Footprint-Free sites have none, and single-region plans run in one region only.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'A move of this site is already in progress.';
+$lang['Zinn.region.blocked.not_offered'] = 'Region moves are not offered on your account yet.';
+$lang['Zinn.region.blocked.other'] = 'A move cannot start now. Try again later or contact Zinn support.';

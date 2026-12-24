@@ -28,6 +28,7 @@
   "Zinn.package_fields.cdn_vendor": "CDN network (Footprint-Free only; empty = chosen for you)",
   "Zinn.package_fields.dns_vendor": "DNS network (Footprint-Free only; empty = chosen for you)",
   "Zinn.package_fields.cdn_tier": "CDN tier (optional, not on Footprint-Free; e.g. off or premium)",
+  "Zinn.package_fields.region": "Region (optional, not on Footprint-Free; a region code such as eu-de; empty = any region)",
   "Zinn.service_fields.domain": "Domain",
   "Zinn.service_info.domain": "Domain",
   "Zinn.service_info.site": "Site",
@@ -51,5 +52,19 @@
   "Zinn.!error.api_url.format": "The API address must start with https://.",
   "Zinn.!error.api_key.empty": "Please enter an API key.",
   "Zinn.!error.meta[plan_code].empty": "A plan code is required: without it the hosting would carry no plan.",
-  "Zinn.!error.zinn_domain.format": "Please enter a valid domain name."
+  "Zinn.!error.zinn_domain.format": "Please enter a valid domain name.",
+  "Zinn.tab_region": "Region",
+  "Zinn.region.current": "Runs in",
+  "Zinn.region.moving_to": "Moving to",
+  "Zinn.region.move_to": "Move to",
+  "Zinn.region.save": "Start the move",
+  "Zinn.region.started": "The move has started. The site stays online while it moves.",
+  "Zinn.region.unavailable": "That region cannot take this site now; choose another.",
+  "Zinn.region.fee.free": "Free: the first move of this site in 12 months.",
+  "Zinn.region.fee.reseller": "Adds %1$s to your Zinn statement. Your client is not charged.",
+  "Zinn.region.fee.reseller_unpriced": "Adds the region-move fee at your wholesale price to your Zinn statement. Your client is not charged.",
+  "Zinn.region.blocked.no_region_choice": "This site has no region choice: Footprint-Free sites have none, and single-region plans run in one region only.",
+  "Zinn.region.blocked.move_in_progress": "A move of this site is already in progress.",
+  "Zinn.region.blocked.not_offered": "Region moves are not offered on your account yet.",
+  "Zinn.region.blocked.other": "A move cannot start now. Try again later or contact Zinn support."
 }

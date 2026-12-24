@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP వెర్షన్ (ఐచ్
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN నెట్‌వర్క్ (Footprint-Free మాత్రమే; ఖాళీ = మీ కోసం ఎంపిక చేయబడింది)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS నెట్‌వర్క్ (Footprint-Free కోసం మాత్రమే; ఖాళీ = మీ కోసం ఎంచుకోబడింది)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN స్థాయి (ఐచ్ఛికం, Footprint-Free లో లేదు; ఉదా. ఆఫ్ లేదా ప్రీమియం)';
+$lang['Zinn.package_fields.region'] = 'ప్రాంతం (ఐచ్ఛికం, Footprint-Freeలో లేదు; eu-de వంటి ప్రాంతం కోడ్; ఖాళీ = ఏదైనా ప్రాంతం)';
 $lang['Zinn.service_fields.domain'] = 'డొమైన్';
 $lang['Zinn.service_info.domain'] = 'డొమైన్';
 $lang['Zinn.service_info.site'] = 'సైట్';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API చిరునామా https:// త
 $lang['Zinn.!error.api_key.empty'] = 'దయచేసి API కీని నమోదు చేయండి.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ప్లాన్ కోడ్ అవసరం: ఇది లేకుండా హోస్టింగ్ ఎటువంటి ప్లాన్‌ను కలిగి ఉండదు.';
 $lang['Zinn.!error.zinn_domain.format'] = 'దయచేసి సరైన డొమైన్ పేరును నమోదు చేయండి.';
+$lang['Zinn.tab_region'] = 'ప్రాంతం';
+$lang['Zinn.region.current'] = 'దీనిలో రన్ అవుతుంది';
+$lang['Zinn.region.moving_to'] = 'దీనికి తరలిస్తోంది';
+$lang['Zinn.region.move_to'] = 'ఇక్కడికి తరలించండి';
+$lang['Zinn.region.save'] = 'తరలింపును ప్రారంభించండి';
+$lang['Zinn.region.started'] = 'తరలింపు ప్రారంభమైంది. తరలింపు జరుగుతున్నప్పుడు సైట్ ఆన్‌లైన్‌లోనే ఉంటుంది.';
+$lang['Zinn.region.unavailable'] = 'ఆ ప్రాంతం ఇప్పుడు ఈ సైట్‌ను తీసుకోలేదు; మరొకదాన్ని ఎంచుకోండి.';
+$lang['Zinn.region.fee.free'] = 'ఉచితం: 12 నెలల్లో ఈ సైట్ యొక్క మొదటి బదిలీ.';
+$lang['Zinn.region.fee.reseller'] = 'మీ Zinn స్టేట్‌మెంట్‌కు %1$sని జోడిస్తుంది. మీ క్లయింట్‌కు రుసుము ఛార్జ్ చేయబడదు.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'మీ హోల్‌సేల్ ధర వద్ద ప్రాంతం-తరలింపు రుసుమును మీ Zinn స్టేట్‌మెంట్‌కు జోడిస్తుంది. మీ క్లయింట్‌కు రుసుము విధించబడదు.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ఈ సైట్ ప్రాంతం ఎంపికను కలిగి లేదు: Footprint-Free సైట్‌లు దేనినీ కలిగి ఉండవు, మరియు ఒకే ప్రాంతం ప్లాన్‌లు కేవలం ఒకే ప్రాంతంలో మాత్రమే రన్ అవుతాయి.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ఈ సైట్ యొక్క బదిలీ ఇప్పటికే పురోగతిలో ఉంది.';
+$lang['Zinn.region.blocked.not_offered'] = 'మీ ఖాతాలో ప్రాంతం మార్పులు ఇంకా అందుబాటులో లేవు.';
+$lang['Zinn.region.blocked.other'] = 'తరలింపు ఇప్పుడు ప్రారంభం కాదు. తర్వాత మళ్లీ ప్రయత్నించండి లేదా Zinn మద్దతును సంప్రదించండి.';

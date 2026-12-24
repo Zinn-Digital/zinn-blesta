@@ -172,6 +172,10 @@ class Zinn extends Module
         $label = $fields->label(Language::_('Zinn.package_fields.cdn_tier', true), 'zinn_cdn_tier');
         $label->attach($fields->fieldText('meta[cdn_tier]', $meta['cdn_tier'] ?? '', ['id' => 'zinn_cdn_tier']));
         $fields->setField($label);
+        // P7-230: the region a new site goes to (not on Footprint-Free); empty = any region.
+        $label = $fields->label(Language::_('Zinn.package_fields.region', true), 'zinn_region');
+        $label->attach($fields->fieldText('meta[region]', $meta['region'] ?? '', ['id' => 'zinn_region']));
+        $fields->setField($label);
         return $fields;
     }
 
@@ -367,9 +371,11 @@ class Zinn extends Module
         // P7-231: a network choice only on Footprint-Free (a 422 on every other line), and
         // never a tier there: that line always has its CDN (Q084).
         $networkLine = $payload['product_line'] === self::NETWORK_CHOICE_LINE;
-        foreach ($networkLine ? ['cdn_vendor', 'dns_vendor'] : ['cdn_tier'] as $optional) {
+        // P7-230: a region only off Footprint-Free, which has no region choice (Q056); empty is
+        // "any region". A region with no room today is refused at order, naming those that can.
+        foreach ($networkLine ? ['cdn_vendor', 'dns_vendor'] : ['cdn_tier', 'region'] as $optional) {
             if (($meta[$optional] ?? '') !== '') {
-                $payload[$optional] = $optional === 'cdn_tier' ? strtolower($meta[$optional]) : $meta[$optional];
+                $payload[$optional] = $optional !== 'cdn_vendor' && $optional !== 'dns_vendor' ? strtolower($meta[$optional]) : $meta[$optional];
             }
         }
         return $payload;
@@ -584,6 +590,182 @@ class Zinn extends Module
     public function getClientServiceInfo($service, $package)
     {
         return $this->getAdminServiceInfo($service, $package);
+    }
+
+    // ---- admin: region and move (P7-230) ------------------------------------------------
+
+    public function getAdminTabs($package)
+    {
+        return ['tabRegion' => Language::_('Zinn.tab_region', true)];
+    }
+
+    /**
+     * P7-230: where the site runs, a move in flight, and a "Move to" picker with what the move
+     * costs stated beside it (Q055 [A208]: the first move of a site in 12 months is free, then
+     * the move fee goes on the reseller's Zinn statement; the client is never charged by us).
+     * Posting `region` starts the move; the engine checks the city, the free move and the payer
+     * again and refuses in words.
+     */
+    public function tabRegion($package, $service, ?array $get = null, ?array $post = null, ?array $files = null)
+    {
+        $this->view = new View('tab_region', 'default');
+        $this->view->base_uri = $this->base_uri;
+        $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        $vars = ['service_id' => $service->id ?? 0, 'client_id' => $service->client_id ?? 0, 'current' => '', 'targets' => [], 'fee' => '',
+            'blocked' => '', 'moving_to' => '', 'started' => false];
+        try {
+            $site = $this->requireSiteId($service);
+            $client = $this->apiClient();
+            $path = '/v1/sites/' . rawurlencode($site) . '/region-move';
+            $state = $client->get($path);
+            if (trim((string) ($post['region'] ?? '')) !== '') {
+                $client->post($path, ['region' => self::regionMoveTarget($state, (string) $post['region'])],
+                    self::regionMoveKey($site, $state, (string) $post['region']));
+                $vars['started'] = true;
+                $state = $client->get($path);
+            }
+            $names = $this->regionNames($client);
+            $current = strtolower((string) ($state['current_region'] ?? ''));
+            $vars['current'] = $names[$current] ?? $current;
+            $vars['blocked'] = self::regionMoveBlocked($state);
+            $vars['targets'] = $vars['blocked'] === '' ? self::regionMoveTargets($state, $names) : [];
+            $vars['fee'] = self::regionMoveFeeLine((array) ($state['fee'] ?? []));
+            $moving = strtolower((string) ($state['active_move']['target_region'] ?? ''));
+            $vars['moving_to'] = $moving === '' ? '' : ($names[$moving] ?? $moving);
+        } catch (Throwable $e) {
+            $this->Input->setErrors(['zinn' => ['region' => $e->getMessage()]]);
+        }
+        foreach ($vars as $key => $value) {
+            $this->view->set($key, $value);
+        }
+        return $this->view->fetch();
+    }
+
+    /**
+     * The region a post names, checked against the cities that can take the site now: a
+     * stale or forged pick is refused before any write.
+     *
+     * @param array<string,mixed> $state `GET /v1/sites/{id}/region-move`.
+     */
+    public static function regionMoveTarget(array $state, string $region): string
+    {
+        $blocked = self::regionMoveBlocked($state);
+        if ($blocked !== '') {
+            throw new RuntimeException($blocked);
+        }
+        $region = strtolower(trim($region));
+        if (!array_key_exists($region, self::regionMoveTargets($state, []))) {
+            throw new RuntimeException(Language::_('Zinn.region.unavailable', true));
+        }
+        return $region;
+    }
+
+    /**
+     * ⛔ Names the site, both cities and the hour: a double click (or a retried post) cannot
+     * start or bill a second move; a deliberate move later is a new key.
+     *
+     * @param array<string,mixed> $state `GET /v1/sites/{id}/region-move`.
+     */
+    public static function regionMoveKey(string $site, array $state, string $region): string
+    {
+        return 'blesta-region-move-' . $site . '-' . strtolower((string) ($state['current_region'] ?? ''))
+            . '-' . strtolower(trim($region)) . '-' . gmdate('YmdH');
+    }
+
+    /**
+     * Why a move cannot start now, in the reader's language; '' when it can.
+     *
+     * @param array<string,mixed> $state `GET /v1/sites/{id}/region-move`.
+     */
+    public static function regionMoveBlocked(array $state): string
+    {
+        $reason = (string) ($state['blocked_reason'] ?? '');
+        if ($reason === '') {
+            return '';
+        }
+        $known = ['no_region_choice', 'move_in_progress', 'not_offered'];
+        return Language::_('Zinn.region.blocked.' . (in_array($reason, $known, true) ? $reason : 'other'), true);
+    }
+
+    /**
+     * The cities this site can move to now, code => label.
+     *
+     * @param array<string,mixed>  $state `GET /v1/sites/{id}/region-move`.
+     * @param array<string,string> $names code => label.
+     * @return array<string,string>
+     */
+    public static function regionMoveTargets(array $state, array $names): array
+    {
+        $out = [];
+        foreach ((array) ($state['regions'] ?? []) as $row) {
+            $code = strtolower(trim((string) ($row['code'] ?? '')));
+            if ($code === '' || empty($row['available'])) {
+                continue;
+            }
+            $country = strtoupper(trim((string) ($row['country'] ?? '')));
+            $out[$code] = $names[$code] ?? ($country !== '' ? $code . ' (' . $country . ')' : $code);
+        }
+        return $out;
+    }
+
+    /**
+     * What the NEXT move costs, BEFORE the click: free, or the amount added to the reseller's
+     * statement (the client is not charged).
+     *
+     * @param array<string,mixed> $fee `fee` from `GET /v1/sites/{id}/region-move`.
+     */
+    public static function regionMoveFeeLine(array $fee): string
+    {
+        if (!empty($fee['free'])) {
+            return Language::_('Zinn.region.fee.free', true);
+        }
+        $amount = $fee['reseller_amount_minor'] ?? null;
+        $currency = strtoupper((string) ($fee['reseller_currency'] ?? ''));
+        if (is_int($amount) && $currency !== '') {
+            return Language::_('Zinn.region.fee.reseller', true, self::minor($amount, $currency));
+        }
+        return Language::_('Zinn.region.fee.reseller_unpriced', true);
+    }
+
+    /**
+     * Integer minor units as "12.50 USD" (no float: money is never a float).
+     */
+    public static function minor(int $minor, string $currency): string
+    {
+        $zero = ['JPY', 'KRW', 'VND', 'CLP', 'ISK', 'HUF', 'TWD', 'UGX', 'XAF', 'XOF'];
+        $currency = strtoupper($currency);
+        if (in_array($currency, $zero, true)) {
+            return $minor . ' ' . $currency;
+        }
+        $sign = $minor < 0 ? '-' : '';
+        $abs = abs($minor);
+        return $sign . intdiv($abs, 100) . '.' . str_pad((string) ($abs % 100), 2, '0', STR_PAD_LEFT) . ' ' . $currency;
+    }
+
+    /**
+     * City names for region codes; a failed read falls back to the codes (a label is not
+     * worth refusing a page for).
+     *
+     * @return array<string,string>
+     */
+    protected function regionNames(ZinnBlestaClient $client): array
+    {
+        try {
+            $rows = $client->get('/v1/catalog/app/regions');
+        } catch (Throwable $e) {
+            return [];
+        }
+        $out = [];
+        foreach ((array) ($rows['data'] ?? []) as $row) {
+            $code = strtolower(trim((string) ($row['code'] ?? '')));
+            if ($code === '') {
+                continue;
+            }
+            $city = trim((string) ($row['city'] ?? '')) ?: $code;
+            $country = strtoupper(trim((string) ($row['country'] ?? '')));
+            $out[$code] = $country !== '' ? $city . ' (' . $country . ')' : $city;
+        }
+        return $out;
     }
 
     // ---- client area: open the panel ----------------------------------------------------

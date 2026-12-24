@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP хувилбар (заавал �
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN сүлжээ (зөвхөн Footprint-Free; хоосон = танд зориулж сонгосон)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS сүлжээ (зөвхөн Footprint-Free; хоосон = танд зориулж сонгосон)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN түвшин (сонгох боломжтой, Footprint-Free дээр байхгүй; жишээ нь: унтраасан эсвэл дээд зэрэглэлийн)';
+$lang['Zinn.package_fields.region'] = 'Бүс (заавал биш, Footprint-Free дээр байхгүй; eu-de гэх мэт бүсийн код; хоосон = дурын бүс)';
 $lang['Zinn.service_fields.domain'] = 'Домэйн';
 $lang['Zinn.service_info.domain'] = 'Домэйн';
 $lang['Zinn.service_info.site'] = 'Сайт';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API хаяг нь https://-ээр эхл�
 $lang['Zinn.!error.api_key.empty'] = 'API түлхүүр оруулна уу.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Багцын код шаардлагатай: үүнгүйгээр хостинг ямар ч багцгүй байна.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Хүчинтэй домэйн нэр оруулна уу.';
+$lang['Zinn.tab_region'] = 'Бүс';
+$lang['Zinn.region.current'] = 'Ажиллаж байгаа орчин';
+$lang['Zinn.region.moving_to'] = 'Шилжүүлж байна:';
+$lang['Zinn.region.move_to'] = 'Шилжүүлэх';
+$lang['Zinn.region.save'] = 'Шилжүүлгийг эхлүүлэх';
+$lang['Zinn.region.started'] = 'Шилжүүлэлт эхэллээ. Шилжүүлэх явцад сайт онлайн хэвээр байна.';
+$lang['Zinn.region.unavailable'] = 'Энэ бүс одоогоор энэ сайтыг хүлээн авах боломжгүй байна; өөр бүс сонгоно уу.';
+$lang['Zinn.region.fee.free'] = 'Үнэгүй: 12 сарын хугацаанд энэ сайтын анхны шилжүүлэлт.';
+$lang['Zinn.region.fee.reseller'] = 'Таны Zinn хуулганд %1$s-г нэмнэ. Таны харилцагчаас төлбөр авахгүй.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Бүс шилжүүлэх хураамжийг таны бөөний үнээр таны Zinn хуулгад нэмнэ. Таны харилцагчаас төлбөр авахгүй.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Энэ сайт бүсийн сонголтгүй: Footprint-Free сайтуудад ямар ч сонголт байдаггүй бөгөөд нэг бүсийн багцууд зөвхөн нэг бүсэд ажилладаг.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Энэ сайтыг шилжүүлэх ажил аль хэдийн хийгдэж байна.';
+$lang['Zinn.region.blocked.not_offered'] = 'Таны бүртгэл дээр бүс хооронд шилжүүлэх боломж хараахан гараагүй байна.';
+$lang['Zinn.region.blocked.other'] = 'Шилжүүлэлтийг одоо эхлүүлэх боломжгүй байна. Дараа дахин оролдоно уу эсвэл Zinn дэмжлэгтэй холбогдоно уу.';

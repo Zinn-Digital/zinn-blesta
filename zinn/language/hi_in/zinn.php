@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP संस्करण (वैक
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN नेटवर्क (केवल Footprint-Free; रिक्त = आपके लिए चुना गया)';
 $lang['Zinn.package_fields.dns_vendor'] = 'डीएनएस नेटवर्क (केवल Footprint-Free के लिए; खाली = आपके लिए चुना गया)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN स्तर (वैकल्पिक, Footprint-Free पर नहीं; उदाहरण के लिए बंद या प्रीमियम)';
+$lang['Zinn.package_fields.region'] = 'क्षेत्र (वैकल्पिक, Footprint-Free पर नहीं; क्षेत्र कोड जैसे eu-de; खाली = कोई भी क्षेत्र)';
 $lang['Zinn.service_fields.domain'] = 'डोमेन';
 $lang['Zinn.service_info.domain'] = 'डोमेन';
 $lang['Zinn.service_info.site'] = 'साइट';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API पता https:// से शुर�
 $lang['Zinn.!error.api_key.empty'] = 'कृपया एक एपीआई कुंजी दर्ज करें।';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'एक प्लान कोड आवश्यक है: इसके बिना होस्टिंग में कोई प्लान नहीं होगा।';
 $lang['Zinn.!error.zinn_domain.format'] = 'कृपया एक मान्य डोमेन नाम दर्ज करें।';
+$lang['Zinn.tab_region'] = 'क्षेत्र';
+$lang['Zinn.region.current'] = 'इसमें चलता है';
+$lang['Zinn.region.moving_to'] = 'इसमें ले जाया जा रहा है';
+$lang['Zinn.region.move_to'] = 'यहाँ ले जाएँ';
+$lang['Zinn.region.save'] = 'स्थानांतरण शुरू करें';
+$lang['Zinn.region.started'] = 'स्थानांतरण शुरू हो गया है। स्थानांतरण के दौरान साइट ऑनलाइन रहती है।';
+$lang['Zinn.region.unavailable'] = 'वह क्षेत्र अभी इस साइट को स्वीकार नहीं कर सकता; कोई दूसरा चुनें।';
+$lang['Zinn.region.fee.free'] = 'निःशुल्क: 12 महीनों में इस साइट का पहला स्थानांतरण।';
+$lang['Zinn.region.fee.reseller'] = 'आपके Zinn विवरण में %1$s जोड़ता है। आपके क्लाइंट से शुल्क नहीं लिया जाता है।';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'क्षेत्र स्थानांतरण शुल्क को आपकी थोक कीमत पर आपके Zinn विवरण में जोड़ता है। आपके क्लाइंट से कोई शुल्क नहीं लिया जाता है।';
+$lang['Zinn.region.blocked.no_region_choice'] = 'इस साइट में क्षेत्र का कोई विकल्प नहीं है: Footprint-Free साइटें कोई विकल्प नहीं रखती हैं, और एकल-क्षेत्र वाले प्लान केवल एक क्षेत्र में चलते हैं।';
+$lang['Zinn.region.blocked.move_in_progress'] = 'इस साइट को स्थानांतरित करने की प्रक्रिया पहले से ही जारी है।';
+$lang['Zinn.region.blocked.not_offered'] = 'आपके खाते पर अभी क्षेत्र स्थानांतरण की सुविधा उपलब्ध नहीं है।';
+$lang['Zinn.region.blocked.other'] = 'स्थानांतरण अभी शुरू नहीं किया जा सकता है। बाद में पुनः प्रयास करें या Zinn सहायता से संपर्क करें।';

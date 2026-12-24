@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP പതിപ്പ് (ഓപ്
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN നെറ്റ്‌വർക്ക് (Footprint-Free-ന് മാത്രം; ശൂന്യം = നിങ്ങൾക്കായി തിരഞ്ഞെടുത്തത്)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS നെറ്റ്‌വർക്ക് (Footprint-Free-ന് മാത്രം; ശൂന്യം = നിങ്ങൾക്കായി തിരഞ്ഞെടുത്തത്)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN തലം (ഓപ്ഷണൽ, Footprint-Free-ൽ ലഭ്യമല്ല; ഉദാ. ഓഫ് അല്ലെങ്കിൽ പ്രീമിയം)';
+$lang['Zinn.package_fields.region'] = 'മേഖല (ഓപ്ഷണൽ, Footprint-Free-ൽ ലഭ്യമല്ല; eu-de പോലുള്ള ഒരു മേഖല കോഡ്; ശൂന്യമാണെങ്കിൽ = ഏതെങ്കിലും മേഖല)';
 $lang['Zinn.service_fields.domain'] = 'ഡൊമെയ്ൻ';
 $lang['Zinn.service_info.domain'] = 'ഡൊമെയ്ൻ';
 $lang['Zinn.service_info.site'] = 'സൈറ്റ്';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API വിലാസം https:// എന്
 $lang['Zinn.!error.api_key.empty'] = 'ദയവായി ഒരു API കീ നൽകുക.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ഒരു പ്ലാൻ കോഡ് ആവശ്യമാണ്: ഇതില്ലാതെ ഹോസ്റ്റിംഗിൽ ഒരു പ്ലാനും ഉണ്ടായിരിക്കില്ല.';
 $lang['Zinn.!error.zinn_domain.format'] = 'സാധുവായ ഒരു ഡൊമെയ്ൻ നാമം നൽകുക.';
+$lang['Zinn.tab_region'] = 'മേഖല';
+$lang['Zinn.region.current'] = 'പ്രവർത്തിക്കുന്നത്';
+$lang['Zinn.region.moving_to'] = 'ഇതിലേക്ക് മാറ്റുന്നു';
+$lang['Zinn.region.move_to'] = 'ഇതിലേക്ക് മാറ്റുക';
+$lang['Zinn.region.save'] = 'മാറ്റൽ ആരംഭിക്കുക';
+$lang['Zinn.region.started'] = 'മാറ്റൽ ആരംഭിച്ചു. മാറ്റുന്ന സമയത്ത് സൈറ്റ് ഓൺലൈനായി തുടരും.';
+$lang['Zinn.region.unavailable'] = 'ആ മേഖലയ്ക്ക് ഇപ്പോൾ ഈ സൈറ്റ് സ്വീകരിക്കാൻ കഴിയില്ല; മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.';
+$lang['Zinn.region.fee.free'] = 'സൗജന്യം: 12 മാസത്തിനിടെ ഈ സൈറ്റിന്റെ ആദ്യ മാറ്റം.';
+$lang['Zinn.region.fee.reseller'] = 'നിങ്ങളുടെ Zinn സ്റ്റേറ്റ്‌മെന്റിലേക്ക് %1$s ചേർക്കുന്നു. നിങ്ങളുടെ ക്ലയന്റിൽ നിന്ന് നിരക്ക് ഈടാക്കില്ല.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'നിങ്ങളുടെ മൊത്തവ്യാപാര വിലയിലുള്ള മേഖല മാറ്റൽ ഫീസ് നിങ്ങളുടെ Zinn സ്റ്റേറ്റ്‌മെന്റിലേക്ക് ചേർക്കുന്നു. നിങ്ങളുടെ ക്ലയന്റിൽ നിന്ന് ഈടാക്കില്ല.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ഈ സൈറ്റിന് മേഖല തിരഞ്ഞെടുക്കാനുള്ള ഓപ്ഷനില്ല: Footprint-Free സൈറ്റുകൾക്ക് ഒന്നുമില്ല, ഒറ്റ മേഖല പ്ലാനുകൾ ഒരു മേഖലയിൽ മാത്രമേ പ്രവർത്തിക്കൂ.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ഈ സൈറ്റിന്റെ മാറ്റം ഇതിനകം പുരോഗമിക്കുകയാണ്.';
+$lang['Zinn.region.blocked.not_offered'] = 'നിങ്ങളുടെ അക്കൗണ്ടിൽ മേഖല മാറ്റങ്ങൾ ഇതുവരെ ലഭ്യമാക്കിയിട്ടില്ല.';
+$lang['Zinn.region.blocked.other'] = 'നീക്കൽ ഇപ്പോൾ ആരംഭിക്കാൻ കഴിയില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ Zinn പിന്തുണയുമായി ബന്ധപ്പെടുക.';

@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'เวอร์ชัน PHP (ไม
 $lang['Zinn.package_fields.cdn_vendor'] = 'เครือข่าย CDN (เฉพาะ Footprint-Free เท่านั้น; เว้นว่าง = เลือกให้คุณ)';
 $lang['Zinn.package_fields.dns_vendor'] = 'เครือข่าย DNS (สำหรับ Footprint-Free เท่านั้น; เว้นว่าง = เลือกให้คุณโดยอัตโนมัติ)';
 $lang['Zinn.package_fields.cdn_tier'] = 'ระดับ CDN (ระบุหรือไม่ก็ได้ ไม่มีใน Footprint-Free เช่น ปิด หรือพรีเมียม)';
+$lang['Zinn.package_fields.region'] = 'ภูมิภาค (ไม่บังคับ ไม่มีใน Footprint-Free รหัสภูมิภาค เช่น eu-de ว่าง = ภูมิภาคใดก็ได้)';
 $lang['Zinn.service_fields.domain'] = 'โดเมน';
 $lang['Zinn.service_info.domain'] = 'โดเมน';
 $lang['Zinn.service_info.site'] = 'ไซต์';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'ที่อยู่ API ต้องข
 $lang['Zinn.!error.api_key.empty'] = 'โปรดป้อนคีย์ API';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ต้องระบุรหัสแพ็กเกจ: หากไม่มีรหัสนี้ โฮสติ้งจะไม่มีแพ็กเกจใดๆ';
 $lang['Zinn.!error.zinn_domain.format'] = 'โปรดป้อนชื่อโดเมนที่ถูกต้อง';
+$lang['Zinn.tab_region'] = 'ภูมิภาค';
+$lang['Zinn.region.current'] = 'ทำงานใน';
+$lang['Zinn.region.moving_to'] = 'กำลังย้ายไปที่';
+$lang['Zinn.region.move_to'] = 'ย้ายไปที่';
+$lang['Zinn.region.save'] = 'เริ่มการย้าย';
+$lang['Zinn.region.started'] = 'การย้ายข้อมูลเริ่มต้นแล้ว ไซต์จะยังคงออนไลน์อยู่ในระหว่างการย้าย';
+$lang['Zinn.region.unavailable'] = 'ภูมิภาคนั้นไม่สามารถรับไซต์นี้ได้ในขณะนี้ โปรดเลือกภูมิภาคอื่น';
+$lang['Zinn.region.fee.free'] = 'ฟรี: การย้ายไซต์นี้ครั้งแรกในรอบ 12 เดือน';
+$lang['Zinn.region.fee.reseller'] = 'เพิ่ม %1$s ในรายการเคลื่อนไหวของบัญชี Zinn ของคุณ ไคลเอนต์ของคุณจะไม่ถูกเรียกเก็บเงิน';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'เพิ่มค่าธรรมเนียมการย้ายภูมิภาคในราคาขายส่งของคุณลงในใบแจ้งยอด Zinn ของคุณ ไม่มีการเรียกเก็บเงินจากไคลเอนต์ของคุณ';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ไซต์นี้ไม่มีตัวเลือกภูมิภาค: ไซต์ Footprint-Free ไม่มีตัวเลือกดังกล่าว และแพ็กเกจแบบภูมิภาคเดียวจะทำงานในภูมิภาคเดียวเท่านั้น';
+$lang['Zinn.region.blocked.move_in_progress'] = 'การย้ายไซต์นี้กำลังดำเนินการอยู่แล้ว';
+$lang['Zinn.region.blocked.not_offered'] = 'ยังไม่มีการให้บริการย้ายภูมิภาคในบัญชีของคุณ';
+$lang['Zinn.region.blocked.other'] = 'ไม่สามารถเริ่มการย้ายได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง หรือติดต่อฝ่ายสนับสนุนของ Zinn';

@@ -19,7 +19,7 @@ against a live Blesta install**. Test an order on a staging Blesta before you se
    - **API key**: your Zinn® API key (stored encrypted).
 3. Create a package with this module and set its fields: the **product line** you are selling
    (`GET /v1/reseller/lines` lists yours), the **stack** (defaults to `wordpress`; the platform
-   refuses an order that names none) and, optionally, the PHP version. P7-231: Footprint-Free only: the CDN and DNS network the site goes on (empty is chosen for you, never none: that line always has a CDN; `GET /v1/sites/provider-options` lists them by real name); on other lines an optional CDN tier (`off` or `premium`). The service info shows whether the CDN is on and, when off, why.
+   refuses an order that names none) and, optionally, the PHP version. P7-231: Footprint-Free only: the CDN and DNS network the site goes on (empty is chosen for you, never none: that line always has a CDN; `GET /v1/sites/provider-options` lists them by real name); on other lines an optional CDN tier (`off` or `premium`). P7-230: on other lines an optional region code (`region`, e.g. `eu-de`; empty is any region; `GET /v1/catalog/app/regions` lists the regions with room today). Footprint-Free has no region choice. The service info shows whether the CDN is on and, when off, why.
 4. Order one on a staging Blesta first.
 
 ## The API key
@@ -31,11 +31,18 @@ needs):
 | Permission           | Why                                                    |
 | -------------------- | ------------------------------------------------------ |
 | `org.create`         | **Create a client account on the first order.**        |
-| `sites.create`       | Provision a site.                                      |
-| `sites.view`         | Checked by the cancel call, with `sites.delete`.       |
+| `sites.create`       | Provision a site; start a region move.                 |
+| `sites.view`         | The cancel check; read a site's region and move fee.   |
 | `sites.delete`       | Cancel.                                                |
 | `reseller.view`      | Test connection and read a service's state.            |
 | `reseller.provision` | Suspend, release, sign a client in and set their plan. |
+
+**Moving a site to another region (P7-230).** The service's admin **Region** tab shows where
+the site runs and a **Move to** list of only the regions that can take it now. Before you act it
+says what the move costs you: _Free_ (the first move of a site each 12 months) or _Adds <amount>
+to your Zinn statement_ (the region-move fee at your wholesale price). **Start the move** starts
+it; the site keeps serving while it moves. Footprint-Free sites have no region choice, so the
+tab gives the reason instead of a list. Your client is never charged by us for a move.
 
 ⛔ Do not grant `reseller.manage` to an integration; `reseller.provision` is the key that exists
 so you do not have to.

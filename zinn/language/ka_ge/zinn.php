@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP ვერსია (არას
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ქსელი (მხოლოდ Footprint-Free; ცარიელი = თქვენთვის არჩეული)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ქსელი (მხოლოდ Footprint-Free-სთვის; ცარიელი = არჩეულია თქვენთვის)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN დონე (არასავალდებულო, არა Footprint-Free-ზე; მაგ. გამორთული ან პრემიუმი)';
+$lang['Zinn.package_fields.region'] = 'რეგიონი (არასავალდებულო, არა Footprint-Free-ზე; რეგიონის კოდი, როგორიცაა eu-de; ცარიელი = ნებისმიერი რეგიონი)';
 $lang['Zinn.service_fields.domain'] = 'დომენი';
 $lang['Zinn.service_info.domain'] = 'დომენი';
 $lang['Zinn.service_info.site'] = 'საიტი';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API-ის მისამართი �
 $lang['Zinn.!error.api_key.empty'] = 'გთხოვთ, შეიყვანოთ API გასაღები.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ტარიფის კოდი სავალდებულოა: მის გარეშე ჰოსტინგს არ ექნება ტარიფი.';
 $lang['Zinn.!error.zinn_domain.format'] = 'გთხოვთ, შეიყვანოთ სწორი დომენის სახელი.';
+$lang['Zinn.tab_region'] = 'რეგიონი';
+$lang['Zinn.region.current'] = 'ეშვება';
+$lang['Zinn.region.moving_to'] = 'გადატანა აქ:';
+$lang['Zinn.region.move_to'] = 'გადატანა აქ:';
+$lang['Zinn.region.save'] = 'გადატანის დაწყება';
+$lang['Zinn.region.started'] = 'გადატანა დაიწყო. საიტი ონლაინ რჩება გადატანის განმავლობაში.';
+$lang['Zinn.region.unavailable'] = 'ამ რეგიონს ამჟამად არ შეუძლია ამ საიტის მიღება; აირჩიეთ სხვა.';
+$lang['Zinn.region.fee.free'] = 'უფასო: ამ საიტის პირველი გადატანა 12 თვის განმავლობაში.';
+$lang['Zinn.region.fee.reseller'] = 'ამატებს %1$s-ს თქვენს Zinn-ის ამონაწერში. თქვენს კლიენტს თანხა არ ჩამოეჭრება.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'ამატებს რეგიონის გადატანის საფასურს თქვენი საბითუმო ფასით თქვენს Zinn-ის ამონაწერში. თქვენს კლიენტს თანხა არ ჩამოეჭრება.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ამ საიტს არ აქვს რეგიონის არჩევანი: Footprint-Free საიტებს ის საერთოდ არ აქვთ, ხოლო ერთრეგიონიანი ტარიფები მუშაობს მხოლოდ ერთ რეგიონში.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ამ საიტის გადატანა უკვე მიმდინარეობს.';
+$lang['Zinn.region.blocked.not_offered'] = 'რეგიონის გადატანა თქვენს ანგარიშზე ჯერჯერობით ხელმისაწვდომი არ არის.';
+$lang['Zinn.region.blocked.other'] = 'გადატანა ახლა ვერ დაიწყება. სცადეთ მოგვიანებით ან დაუკავშირდით Zinn-ის მხარდაჭერას.';

@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'Phiên bản PHP (không bắt buộ
 $lang['Zinn.package_fields.cdn_vendor'] = 'Mạng CDN (chỉ dành cho Footprint-Free; để trống = được chọn cho bạn)';
 $lang['Zinn.package_fields.dns_vendor'] = 'Mạng DNS (chỉ dành cho Footprint-Free; để trống = được chọn cho bạn)';
 $lang['Zinn.package_fields.cdn_tier'] = 'Cấp CDN (tùy chọn, không áp dụng cho Footprint-Free; ví dụ: tắt hoặc cao cấp)';
+$lang['Zinn.package_fields.region'] = 'Khu vực (tùy chọn, không áp dụng trên Footprint-Free; mã khu vực chẳng hạn như eu-de; trống = bất kỳ khu vực nào)';
 $lang['Zinn.service_fields.domain'] = 'Tên miền';
 $lang['Zinn.service_info.domain'] = 'Tên miền';
 $lang['Zinn.service_info.site'] = 'Trang web';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'Địa chỉ API phải bắt đầu bằ
 $lang['Zinn.!error.api_key.empty'] = 'Vui lòng nhập khóa API.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'Cần có mã gói dịch vụ: nếu không có mã này, dịch vụ lưu trữ web sẽ không có gói dịch vụ nào.';
 $lang['Zinn.!error.zinn_domain.format'] = 'Vui lòng nhập tên miền hợp lệ.';
+$lang['Zinn.tab_region'] = 'Khu vực';
+$lang['Zinn.region.current'] = 'Chạy trong';
+$lang['Zinn.region.moving_to'] = 'Đang di chuyển đến';
+$lang['Zinn.region.move_to'] = 'Di chuyển đến';
+$lang['Zinn.region.save'] = 'Bắt đầu di chuyển';
+$lang['Zinn.region.started'] = 'Quá trình chuyển đổi đã bắt đầu. Trang web vẫn trực tuyến trong khi được chuyển đổi.';
+$lang['Zinn.region.unavailable'] = 'Khu vực đó hiện không thể tiếp nhận trang web này; hãy chọn khu vực khác.';
+$lang['Zinn.region.fee.free'] = 'Miễn phí: lần di chuyển đầu tiên của trang web này trong 12 tháng.';
+$lang['Zinn.region.fee.reseller'] = 'Thêm %1$s vào bảng sao kê Zinn của bạn. Khách hàng của bạn không bị tính phí.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'Thêm phí chuyển khu vực theo giá bán buôn của bạn vào bảng sao kê Zinn của bạn. Khách hàng của bạn không bị tính phí.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'Trang web này không có lựa chọn khu vực: các trang web Footprint-Free không có lựa chọn nào, và các gói cước một khu vực chỉ hoạt động ở một khu vực duy nhất.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'Quá trình di chuyển trang web này đang được tiến hành.';
+$lang['Zinn.region.blocked.not_offered'] = 'Tính năng chuyển khu vực chưa được hỗ trợ trên tài khoản của bạn.';
+$lang['Zinn.region.blocked.other'] = 'Không thể bắt đầu di chuyển lúc này. Vui lòng thử lại sau hoặc liên hệ với bộ phận hỗ trợ của Zinn.';

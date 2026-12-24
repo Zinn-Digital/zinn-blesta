@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'ເວີຊັນ PHP (ເລືອ
 $lang['Zinn.package_fields.cdn_vendor'] = 'ເຄືອຂ່າຍ CDN (ສະເພາະ Footprint-Free ເທົ່ານັ້ນ; ຫວ່າງເປົ່າ = ເລືອກໃຫ້ທ່ານ)';
 $lang['Zinn.package_fields.dns_vendor'] = 'ເຄືອຂ່າຍ DNS (ສຳລັບ Footprint-Free ເທົ່ານັ້ນ; ຫວ່າງເປົ່າ = ເລືອກໃຫ້ທ່ານ)';
 $lang['Zinn.package_fields.cdn_tier'] = 'ລະດັບ CDN (ເລືອກໄດ້, ບໍ່ມີໃນ Footprint-Free; ຕົວຢ່າງ: ປິດ ຫຼື ພຣີມຽມ)';
+$lang['Zinn.package_fields.region'] = 'ພາກພື້ນ (ເລືອກໄດ້, ບໍ່ມີໃນ Footprint-Free; ລະຫັດພາກພື້ນເຊັ່ນ eu-de; ຫວ່າງເປົ່າ = ທຸກພາກພື້ນ)';
 $lang['Zinn.service_fields.domain'] = 'ໂດເມນ';
 $lang['Zinn.service_info.domain'] = 'ໂດເມນ';
 $lang['Zinn.service_info.site'] = 'ເວັບໄຊ';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'ທີ່ຢູ່ API ຕ້ອງເລ
 $lang['Zinn.!error.api_key.empty'] = 'ກະລຸນາປ້ອນຄີ API.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'ຕ້ອງມີລະຫັດແພັກເກດ: ຫາກບໍ່ມີມັນ ໂຮສຕິ້ງຈະບໍ່ມີແພັກເກດໃດໆ.';
 $lang['Zinn.!error.zinn_domain.format'] = 'ກະລຸນາໃສ່ຊື່ໂດເມນທີ່ຖືກຕ້ອງ.';
+$lang['Zinn.tab_region'] = 'ພາກພື້ນ';
+$lang['Zinn.region.current'] = 'ເຮັດວຽກໃນ';
+$lang['Zinn.region.moving_to'] = 'ກຳລັງຍ້າຍໄປທີ່';
+$lang['Zinn.region.move_to'] = 'ຍ້າຍໄປທີ່';
+$lang['Zinn.region.save'] = 'ເລີ່ມຕົ້ນການຍ້າຍ';
+$lang['Zinn.region.started'] = 'ການຍ້າຍໄດ້ເລີ່ມຂຶ້ນແລ້ວ. ເວັບໄຊຍັງຄົງອອນລາຍຢູ່ໃນລະຫວ່າງການຍ້າຍ.';
+$lang['Zinn.region.unavailable'] = 'ພາກພື້ນນັ້ນບໍ່ສາມາດຮັບເວັບໄຊນີ້ໄດ້ໃນຕອນນີ້; ກະລຸນາເລືອກພາກພື້ນອື່ນ.';
+$lang['Zinn.region.fee.free'] = 'ຟຣີ: ການຍ້າຍຄັ້ງທຳອິດຂອງເວັບໄຊນີ້ໃນ 12 ເດືອນ.';
+$lang['Zinn.region.fee.reseller'] = 'ເພີ່ມ %1$s ໃສ່ໃບແຈ້ງຍອດ Zinn ຂອງທ່ານ. ລູກຄ້າຂອງທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'ເພີ່ມຄ່າທຳນຽມການຍ້າຍພາກພື້ນໃນລາຄາຂາຍສົ່ງຂອງທ່ານໃສ່ໃບແຈ້ງຍອດ Zinn ຂອງທ່ານ. ລູກຄ້າຂອງທ່ານຈະບໍ່ຖືກຄິດຄ່າບໍລິການ.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'ເວັບໄຊນີ້ບໍ່ມີຕົວເລືອກພາກພື້ນ: ເວັບໄຊ Footprint-Free ບໍ່ມີຕົວເລືອກໃດໆ, ແລະ ແພັກເກດພາກພື້ນດຽວເຮັດວຽກຢູ່ໃນພາກພື້ນດຽວເທົ່ານັ້ນ.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'ການຍ້າຍເວັບໄຊນີ້ແມ່ນກຳລັງດຳເນີນການຢູ່ແລ້ວ.';
+$lang['Zinn.region.blocked.not_offered'] = 'ການຍ້າຍພາກພື້ນຍັງບໍ່ມີໃຫ້ບໍລິການໃນບັນຊີຂອງທ່ານເທື່ອ.';
+$lang['Zinn.region.blocked.other'] = 'ບໍ່ສາມາດເລີ່ມການຍ້າຍໄດ້ໃນຕອນນີ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ ຫຼື ຕິດຕໍ່ຫາການຊ່ວຍເຫຼືອຂອງ Zinn.';

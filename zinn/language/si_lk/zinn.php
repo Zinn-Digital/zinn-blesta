@@ -37,6 +37,7 @@ $lang['Zinn.package_fields.php_version'] = 'PHP අනුවාදය (වික
 $lang['Zinn.package_fields.cdn_vendor'] = 'CDN ජාලය (Footprint-Free පමණි; හිස්ව තැබීම = ඔබ වෙනුවෙන් තෝරාගනු ලැබේ)';
 $lang['Zinn.package_fields.dns_vendor'] = 'DNS ජාලය (Footprint-Free සඳහා පමණි; හිස් = ඔබ වෙනුවෙන් තෝරා ඇත)';
 $lang['Zinn.package_fields.cdn_tier'] = 'CDN ස්ථරය (විකල්ප, Footprint-Free හි නැත; උදා. අක්‍රිය හෝ වාරික)';
+$lang['Zinn.package_fields.region'] = 'කලාපය (විකල්ප, Footprint-Free හි නොමැත; eu-de වැනි කලාප කේතයක්; හිස් = ඕනෑම කලාපයක්)';
 $lang['Zinn.service_fields.domain'] = 'වසම';
 $lang['Zinn.service_info.domain'] = 'වසම';
 $lang['Zinn.service_info.site'] = 'අඩවිය';
@@ -61,3 +62,17 @@ $lang['Zinn.!error.api_url.format'] = 'API ලිපිනය https:// සමඟ
 $lang['Zinn.!error.api_key.empty'] = 'කරුණාකර API යතුරක් ඇතුළත් කරන්න.';
 $lang['Zinn.!error.meta[plan_code].empty'] = 'සැලැස්ම කේතයක් අවශ්‍ය වේ: එය නොමැතිව සත්කාරකත්වය සඳහා කිසිදු සැලැස්මක් නොපවතිනු ඇත.';
 $lang['Zinn.!error.zinn_domain.format'] = 'කරුණාකර වලංගු වසම් නාමයක් ඇතුළත් කරන්න.';
+$lang['Zinn.tab_region'] = 'කලාපය';
+$lang['Zinn.region.current'] = 'ක්‍රියාත්මක වන්නේ';
+$lang['Zinn.region.moving_to'] = 'වෙත ගෙනයමින්';
+$lang['Zinn.region.move_to'] = 'වෙත ගෙනයන්න';
+$lang['Zinn.region.save'] = 'මාරු කිරීම ආරම්භ කරන්න';
+$lang['Zinn.region.started'] = 'මාරු කිරීම ආරම්භ කර ඇත. මාරු වන අතරතුර අඩවිය සබැඳිව පවතී.';
+$lang['Zinn.region.unavailable'] = 'එම කලාපයට දැන් මෙම අඩවිය භාරගත නොහැක; වෙනත් එකක් තෝරන්න.';
+$lang['Zinn.region.fee.free'] = 'නොමිලේ: මාස 12ක් ඇතුළත මෙම අඩවියේ පළමු මාරු කිරීම.';
+$lang['Zinn.region.fee.reseller'] = 'ඔබගේ Zinn ප්‍රකාශනයට %1$s එක් කරයි. ඔබගේ සේවාලාභියාගෙන් මුදල් අය නොකෙරේ.';
+$lang['Zinn.region.fee.reseller_unpriced'] = 'ඔබගේ තොග මිලට කලාපය මාරු කිරීමේ ගාස්තුව ඔබගේ Zinn ප්‍රකාශනයට එක් කරයි. ඔබගේ සේවාලාභියාගෙන් අයකිරීමක් සිදු නොවේ.';
+$lang['Zinn.region.blocked.no_region_choice'] = 'මෙම අඩවියට කලාපය තේරීමක් නොමැත: Footprint-Free අඩවිවල කිසිවක් නොමැත, තවද තනි කලාප ප්ලෑන ක්‍රියාත්මක වන්නේ එක් කලාපයක පමණි.';
+$lang['Zinn.region.blocked.move_in_progress'] = 'මෙම අඩවිය ගෙන යාම දැනටමත් ක්‍රියාත්මක වෙමින් පවතී.';
+$lang['Zinn.region.blocked.not_offered'] = 'ඔබගේ ගිණුම සඳහා කලාප මාරු කිරීම් තවමත් ලබා දී නොමැත.';
+$lang['Zinn.region.blocked.other'] = 'මාරු කිරීමක් දැන් ආරම්භ කළ නොහැක. පසුව නැවත උත්සාහ කරන්න හෝ Zinn සහාය අමතන්න.';
