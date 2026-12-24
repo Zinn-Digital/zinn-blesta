@@ -27,6 +27,15 @@ declare(strict_types=1);
 
 class Zinn extends Module
 {
+    /** P7-231: the one product line that takes a CDN and DNS network choice at order. */
+    public const NETWORK_CHOICE_LINE = 'footprint_free';
+
+    /** P7-231: every `off_reason` the platform sends; each has a `Zinn.cdn.reason.<code>` string. */
+    public const CDN_OFF_REASONS = [
+        'no_plan_yet', 'customer_chose', 'partner_move', 'disconnected_account', 'preview_address',
+        'hosted_edge', 'unknown', 'awaiting_domain', 'awaiting_delegation',
+    ];
+
     public function __construct()
     {
         Loader::loadComponents($this, ['Input']);
@@ -147,7 +156,62 @@ class Zinn extends Module
             $label->attach($fields->fieldText('meta[' . $key . ']', $meta[$key] ?? $default, ['id' => 'zinn_' . $key]));
             $fields->setField($label);
         }
+        // P7-231 (Q078, Q084, [A261], [A262]): the CDN and DNS network a Footprint-Free site
+        // goes on, listed live by real name, "chosen for you" first and never "none". When
+        // the connection cannot be read the field falls back to a typed code.
+        $networks = $this->networkLists($vars);
+        foreach (['cdn_vendor' => 'cdn', 'dns_vendor' => 'dns'] as $key => $kind) {
+            $label = $fields->label(Language::_('Zinn.package_fields.' . $key, true), 'zinn_' . $key);
+            $label->attach(
+                $networks === null
+                    ? $fields->fieldText('meta[' . $key . ']', $meta[$key] ?? '', ['id' => 'zinn_' . $key])
+                    : $fields->fieldSelect('meta[' . $key . ']', $networks[$kind], $meta[$key] ?? '', ['id' => 'zinn_' . $key])
+            );
+            $fields->setField($label);
+        }
+        $label = $fields->label(Language::_('Zinn.package_fields.cdn_tier', true), 'zinn_cdn_tier');
+        $label->attach($fields->fieldText('meta[cdn_tier]', $meta['cdn_tier'] ?? '', ['id' => 'zinn_cdn_tier']));
+        $fields->setField($label);
         return $fields;
+    }
+
+    /**
+     * P7-231: the Footprint-Free CDN and DNS networks by real name, or null when the
+     * connection cannot be read.
+     *
+     * @param object|null $vars Blesta package form values.
+     * @return array{cdn: array<string,string>, dns: array<string,string>}|null
+     */
+    protected function networkLists($vars): ?array
+    {
+        try {
+            $row = $this->getModuleRow(isset($vars->module_row) ? $vars->module_row : null);
+            if (!$row) {
+                return null;
+            }
+            $client = $this->newClient((string) $row->meta->api_url, (string) $row->meta->api_key);
+            $options = $client->get('/v1/sites/provider-options', ['product_line' => self::NETWORK_CHOICE_LINE]);
+        } catch (Throwable $e) {
+            return null;
+        }
+        $labels = (array) ($options['labels'] ?? []);
+        $out = [];
+        foreach (['cdn', 'dns'] as $kind) {
+            $codes = (array) ($options[$kind]['vendors'] ?? []);
+            if ($kind === 'dns') {
+                foreach ((array) ($options['dns']['allowed_by_cdn'] ?? []) as $paired) {
+                    $codes = array_merge($codes, (array) $paired);
+                }
+            }
+            $out[$kind] = ['' => Language::_('Zinn.network.chosen_for_you', true)];
+            foreach ($codes as $code) {
+                $code = (string) $code;
+                if ($code !== '' && !isset($out[$kind][$code])) {
+                    $out[$kind][$code] = (string) ($labels[$code] ?? $code);
+                }
+            }
+        }
+        return $out;
     }
 
     public function addPackage(?array $vars = null)
@@ -298,6 +362,14 @@ class Zinn extends Module
         foreach (['application', 'php_version'] as $optional) {
             if (($meta[$optional] ?? '') !== '') {
                 $payload[$optional] = $meta[$optional];
+            }
+        }
+        // P7-231: a network choice only on Footprint-Free (a 422 on every other line), and
+        // never a tier there: that line always has its CDN (Q084).
+        $networkLine = $payload['product_line'] === self::NETWORK_CHOICE_LINE;
+        foreach ($networkLine ? ['cdn_vendor', 'dns_vendor'] : ['cdn_tier'] as $optional) {
+            if (($meta[$optional] ?? '') !== '') {
+                $payload[$optional] = $optional === 'cdn_tier' ? strtolower($meta[$optional]) : $meta[$optional];
             }
         }
         return $payload;
@@ -479,8 +551,34 @@ class Zinn extends Module
         $this->view = new View('admin_service_info', 'default');
         $this->view->base_uri = $this->base_uri;
         $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
-        $this->view->set('service_fields', $this->serviceFieldsToObject($service->fields));
+        $fields = $this->serviceFieldsToObject($service->fields);
+        $this->view->set('service_fields', $fields);
+        $this->view->set('cdn', $this->cdnLabel((string) ($fields->zinn_site_id ?? '')));
         return $this->view->fetch();
+    }
+
+    /**
+     * P7-231 (Q079): "On" or "Off: <why>" in the reader's language, or '' (row hidden) when
+     * there is no site or the state cannot be read: a failed read never shows as "Off".
+     */
+    public function cdnLabel(string $siteId): string
+    {
+        if (!self::isSiteId($siteId)) {
+            return '';
+        }
+        try {
+            $row = $this->apiClient()->get('/v1/sites/' . rawurlencode($siteId) . '/cdn');
+        } catch (Throwable $e) {
+            return '';
+        }
+        if (!empty($row['enabled'])) {
+            return Language::_('Zinn.cdn.on', true);
+        }
+        $reason = (string) ($row['off_reason'] ?? '');
+        if (!in_array($reason, self::CDN_OFF_REASONS, true)) {
+            $reason = 'unknown';
+        }
+        return Language::_('Zinn.cdn.off', true) . ': ' . Language::_('Zinn.cdn.reason.' . $reason, true);
     }
 
     public function getClientServiceInfo($service, $package)

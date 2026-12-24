@@ -37,11 +37,27 @@ $lang['Zinn.package_fields.product_line'] = 'Product line (default mainstream)';
 $lang['Zinn.package_fields.stack_type'] = 'Stack (default wordpress)';
 $lang['Zinn.package_fields.application'] = 'Application (optional)';
 $lang['Zinn.package_fields.php_version'] = 'PHP version (optional)';
+$lang['Zinn.package_fields.cdn_vendor'] = 'CDN network (Footprint-Free only; empty = chosen for you)';
+$lang['Zinn.package_fields.dns_vendor'] = 'DNS network (Footprint-Free only; empty = chosen for you)';
+$lang['Zinn.package_fields.cdn_tier'] = 'CDN tier (optional, not on Footprint-Free; e.g. off or premium)';
 
 // Service fields and views
 $lang['Zinn.service_fields.domain'] = 'Domain';
 $lang['Zinn.service_info.domain'] = 'Domain';
 $lang['Zinn.service_info.site'] = 'Site';
+$lang['Zinn.service_info.cdn'] = 'CDN';
+$lang['Zinn.cdn.on'] = 'On';
+$lang['Zinn.cdn.off'] = 'Off';
+$lang['Zinn.cdn.reason.no_plan_yet'] = 'the plan does not include the CDN yet';
+$lang['Zinn.cdn.reason.customer_chose'] = 'no CDN was chosen';
+$lang['Zinn.cdn.reason.partner_move'] = 'the domain is still behind the previous host\'s CDN';
+$lang['Zinn.cdn.reason.disconnected_account'] = 'the CDN account the site used was disconnected';
+$lang['Zinn.cdn.reason.preview_address'] = 'the site is still on its preview address';
+$lang['Zinn.cdn.reason.hosted_edge'] = 'the hosting package puts its own edge in front of the site';
+$lang['Zinn.cdn.reason.unknown'] = 'switched off earlier; contact support to switch it on';
+$lang['Zinn.cdn.reason.awaiting_domain'] = 'it switches on by itself once the site uses its own domain';
+$lang['Zinn.cdn.reason.awaiting_delegation'] = 'it switches on by itself once the domain uses our nameservers';
+$lang['Zinn.network.chosen_for_you'] = 'Chosen for you';
 $lang['Zinn.tab_panel.open'] = 'Open my control panel';
 $lang['Zinn.tab_panel.intro'] = 'Sign in to your hosting control panel with a one-time link.';
 

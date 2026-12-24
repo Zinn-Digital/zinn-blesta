@@ -65,6 +65,16 @@
       "method": "DELETE",
       "path": "/v1/reseller/clients/{}/extras/{}",
       "needs": ["reseller.provision"]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sites/provider-options",
+      "needs": ["sites.create"]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sites/{}/cdn",
+      "needs": ["sites.view"]
     }
   ]
 }

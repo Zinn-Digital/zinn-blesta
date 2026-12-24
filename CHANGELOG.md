@@ -6,6 +6,10 @@ own version in `MODULE_VERSION`, stamped from that tag at build time.
 
 Newest first. Dates are UTC.
 
+## 2026-12-24
+
+- CDN network and DNS network package fields for Footprint-Free, by real network name ("Chosen for you" first, never none); an optional CDN tier on other lines. The service info shows whether the CDN is on and, when off, why.
+
 ## 2026-12-22
 
 - The module in 60 languages.

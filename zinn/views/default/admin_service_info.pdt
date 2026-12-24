@@ -8,4 +8,10 @@
         <td><?php $this->_('Zinn.service_info.site'); ?></td>
         <td><?php echo $this->Html->safe($service_fields->zinn_site_id ?? ''); ?></td>
     </tr>
+    <?php if (!empty($cdn)) { ?>
+    <tr>
+        <td><?php $this->_('Zinn.service_info.cdn'); ?></td>
+        <td><?php echo $this->Html->safe($cdn); ?></td>
+    </tr>
+    <?php } ?>
 </table>
