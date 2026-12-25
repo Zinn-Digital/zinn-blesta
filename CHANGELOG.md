@@ -6,6 +6,14 @@ own version in `MODULE_VERSION`, stamped from that tag at build time.
 
 Newest first. Dates are UTC.
 
+## 2026-12-25
+
+- Fixed: adding a connection and placing an order failed on Blesta 6 with "no valid callback" (the address and domain checks were wired the wrong way for Blesta's form checker).
+- Fixed: the Back link on the add connection page.
+- Fixed: the Region tab, the client "Open panel" tab and the service info failed to load on Blesta 6.
+- Fixed: "Open my control panel" did nothing when clicked; a refusal is now explained in the client's language.
+- Arabic Blesta installs (Blesta's own `ar_xa` pack) now show the module in Arabic.
+
 ## 2026-12-24
 
 - Region tab on the service (admin): where the site runs, a Move to list of only the regions that can take it now, and what the move costs you stated before you start it (free, or added to your Zinn statement); your client is never charged.

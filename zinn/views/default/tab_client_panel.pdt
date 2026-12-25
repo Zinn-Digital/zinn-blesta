@@ -4,6 +4,6 @@
     <p><a class="btn btn-primary" href="<?php echo $this->Html->safe($panel_url); ?>" rel="noopener" target="_blank"><?php $this->_('Zinn.tab_panel.open'); ?></a></p>
 <?php } else { ?>
     <?php $this->Form->create($this->base_uri . 'services/manage/' . ($service_id ?? 0) . '/tabClientPanel/'); ?>
-    <button class="btn btn-primary" type="submit"><?php $this->_('Zinn.tab_panel.open'); ?></button>
+    <button class="btn btn-primary" type="submit" name="zinn_sso" value="1"><?php $this->_('Zinn.tab_panel.open'); ?></button>
     <?php $this->Form->end(); ?>
 <?php } ?>

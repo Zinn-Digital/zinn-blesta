@@ -18,9 +18,11 @@
     <p><?php echo $this->Html->safe($blocked); ?></p>
 <?php } elseif (!empty($targets)) { ?>
     <?php $this->Form->create($this->base_uri . 'clients/servicetab/' . ($client_id ?? 0) . '/' . ($service_id ?? 0) . '/tabRegion/'); ?>
-    <label for="zinn_region_target"><?php $this->_('Zinn.region.move_to'); ?></label>
-    <?php $this->Form->fieldSelect('region', ['' => ''] + $targets, '', ['id' => 'zinn_region_target']); ?>
-    <p><?php echo $this->Html->safe($fee ?? ''); ?></p>
+    <div class="mb-3">
+        <label class="form-label" for="zinn_region_target"><?php $this->_('Zinn.region.move_to'); ?></label>
+        <?php $this->Form->fieldSelect('region', ['' => ''] + $targets, '', ['id' => 'zinn_region_target', 'class' => 'form-select', 'required' => 'required']); ?>
+    </div>
+    <p class="text-muted"><?php echo $this->Html->safe($fee ?? ''); ?></p>
     <button class="btn btn-primary" type="submit"><?php $this->_('Zinn.region.save'); ?></button>
     <?php $this->Form->end(); ?>
 <?php } ?>

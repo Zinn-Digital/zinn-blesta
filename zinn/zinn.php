@@ -61,6 +61,10 @@ class Zinn extends Module
         $this->view->base_uri = $this->base_uri;
         $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
         Loader::loadHelpers($this, ['Form', 'Html', 'Widget']);
+        // The view's Back link needs this module's id (the CyberPanel module does the same).
+        Loader::loadModels($this, ['ModuleManager']);
+        $installed = $this->ModuleManager->getByClass('zinn', Configure::get('Blesta.company_id'));
+        $this->view->set('module', (object) ($installed[0] ?? []));
         $this->view->set('vars', (object) $vars);
         return $this->view->fetch();
     }
@@ -117,7 +121,7 @@ class Zinn extends Module
             ],
             'api_url' => [
                 'format' => [
-                    'rule' => [$this, 'validateApiUrl'],
+                    'rule' => [[$this, 'validateApiUrl']],
                     'message' => Language::_('Zinn.!error.api_url.format', true),
                 ],
             ],
@@ -264,7 +268,7 @@ class Zinn extends Module
         $this->Input->setRules([
             'zinn_domain' => [
                 'format' => [
-                    'rule' => [$this, 'validateDomain'],
+                    'rule' => [[$this, 'validateDomain']],
                     'message' => Language::_('Zinn.!error.zinn_domain.format', true),
                 ],
             ],
@@ -557,6 +561,7 @@ class Zinn extends Module
         $this->view = new View('admin_service_info', 'default');
         $this->view->base_uri = $this->base_uri;
         $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        Loader::loadHelpers($this, ['Form', 'Html']);
         $fields = $this->serviceFieldsToObject($service->fields);
         $this->view->set('service_fields', $fields);
         $this->view->set('cdn', $this->cdnLabel((string) ($fields->zinn_site_id ?? '')));
@@ -611,8 +616,10 @@ class Zinn extends Module
         $this->view = new View('tab_region', 'default');
         $this->view->base_uri = $this->base_uri;
         $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        Loader::loadHelpers($this, ['Form', 'Html']);
         $vars = ['service_id' => $service->id ?? 0, 'client_id' => $service->client_id ?? 0, 'current' => '', 'targets' => [], 'fee' => '',
             'blocked' => '', 'moving_to' => '', 'started' => false];
+        $state = null;
         try {
             $site = $this->requireSiteId($service);
             $client = $this->apiClient();
@@ -633,7 +640,12 @@ class Zinn extends Module
             $moving = strtolower((string) ($state['active_move']['target_region'] ?? ''));
             $vars['moving_to'] = $moving === '' ? '' : ($names[$moving] ?? $moving);
         } catch (Throwable $e) {
-            $this->Input->setErrors(['zinn' => ['region' => $e->getMessage()]]);
+            // Blesta shows these errors above the tab, in the admin's language: a failed read, or a
+            // move refused after the state was read (the platform's reason is English).
+            $this->Input->setErrors(['zinn' => ['region' => Language::_(
+                $state === null ? 'Zinn.region.load_failed' : 'Zinn.region.unavailable',
+                true
+            )]]);
         }
         foreach ($vars as $key => $value) {
             $this->view->set($key, $value);
@@ -780,14 +792,20 @@ class Zinn extends Module
         $this->view = new View('tab_client_panel', 'default');
         $this->view->base_uri = $this->base_uri;
         $this->view->setDefaultView('components' . DS . 'modules' . DS . 'zinn' . DS);
+        Loader::loadHelpers($this, ['Form', 'Html']);
         $url = '';
-        if (!empty($post)) {
+        // Blesta drops _csrf_token from $post after checking it, so the button carries its own
+        // field: a bare form arrived as [] and the click did nothing (r107 live walk).
+        if (!empty($post['zinn_sso'])) {
             try {
                 $site = $this->requireSiteId($service);
                 $response = $this->apiClient()->post('/v1/reseller/services/' . rawurlencode($site) . '/sso', []);
                 $url = (string) ($response['url'] ?? '');
             } catch (Throwable $e) {
-                $this->Input->setErrors(['zinn' => ['sso' => $e->getMessage()]]);
+                // Blesta shows these errors above the tab. The platform's own reason (e.g. the
+                // client account has no sign-in yet) is English and for the reseller, not the
+                // client, so the client reads a sentence in their own language (r107 live walk).
+                $this->Input->setErrors(['zinn' => ['sso' => Language::_('Zinn.tab_panel.unavailable', true)]]);
             }
         }
         $this->view->set('panel_url', $url);

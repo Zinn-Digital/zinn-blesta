@@ -61,6 +61,8 @@ $lang['Zinn.cdn.reason.awaiting_delegation'] = 'it switches on by itself once th
 $lang['Zinn.network.chosen_for_you'] = 'Chosen for you';
 $lang['Zinn.tab_panel.open'] = 'Open my control panel';
 $lang['Zinn.tab_panel.intro'] = 'Sign in to your hosting control panel with a one-time link.';
+$lang['Zinn.tab_panel.unavailable'] = 'Your control panel cannot be opened right now. Please contact support.';
+$lang['Zinn.region.load_failed'] = 'Where this site runs cannot be read right now. Try again in a few minutes.';
 
 // Errors
 $lang['Zinn.!error.module_row.missing'] = 'No Zinn connection is set up. Add one under Settings > Modules.';
