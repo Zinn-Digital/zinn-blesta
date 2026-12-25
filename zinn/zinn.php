@@ -461,6 +461,29 @@ class Zinn extends Module
         return '';
     }
 
+    /**
+     * The billing client's own details for a sign-on (just-in-time sign-in, PLAN-P7B r108).
+     *
+     * The platform creates the client's account from this email the first time they open their
+     * panel, when nobody is in the client account yet; it sends no email. Reused afterwards.
+     *
+     * @return array<string,string>
+     */
+    protected function ssoClientBody(int $clientId): array
+    {
+        if ($clientId <= 0) {
+            return [];
+        }
+        Loader::loadModels($this, ['Clients']);
+        $client = $this->Clients->get($clientId, false);
+        $email = trim((string) ($client->email ?? ''));
+        if ($email === '') {
+            return [];
+        }
+        $name = trim(((string) ($client->first_name ?? '')) . ' ' . ((string) ($client->last_name ?? '')));
+        return ['client_email' => $email, 'client_name' => $name];
+    }
+
     protected function clientDisplayName(int $clientId): string
     {
         Loader::loadModels($this, ['Clients']);
@@ -799,7 +822,10 @@ class Zinn extends Module
         if (!empty($post['zinn_sso'])) {
             try {
                 $site = $this->requireSiteId($service);
-                $response = $this->apiClient()->post('/v1/reseller/services/' . rawurlencode($site) . '/sso', []);
+                $response = $this->apiClient()->post(
+                    '/v1/reseller/services/' . rawurlencode($site) . '/sso',
+                    $this->ssoClientBody((int) ($service->client_id ?? 0))
+                );
                 $url = (string) ($response['url'] ?? '');
             } catch (Throwable $e) {
                 // Blesta shows these errors above the tab. The platform's own reason (e.g. the

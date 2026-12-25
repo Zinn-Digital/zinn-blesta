@@ -13,6 +13,7 @@ Newest first. Dates are UTC.
 - Fixed: the Region tab, the client "Open panel" tab and the service info failed to load on Blesta 6.
 - Fixed: "Open my control panel" did nothing when clicked; a refusal is now explained in the client's language.
 - Arabic Blesta installs (Blesta's own `ar_xa` pack) now show the module in Arabic.
+- Open my control panel now signs your client straight in the first time, even before you have invited them: the module sends the billing client's email and the platform creates their account (owner of that client account only) on that first sign-on, with no email sent. Later sign-ons reuse it. An address that already belongs to another account is refused: invite that person from the dashboard instead.
 
 ## 2026-12-24
 
